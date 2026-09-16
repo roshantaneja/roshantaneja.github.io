@@ -12,11 +12,11 @@ const CONSOLE_MANIFEST = `
     ${siteData.console.role}
     geospatial ml: sentinel-2 × icesat-2
     ──────────────────────────────────────
-    currently: icespy kalman tracker
+    currently: studying for ee66 midterm
     contact: github.com/${siteData.owner.github}
     ──────────────────────────────────────
     // coordinates: ${siteData.console.coords}
-    // swahili: ${siteData.console.greeting}
+    // ${siteData.console.greeting}
 `
 
 function MyApp({ Component, pageProps }) {

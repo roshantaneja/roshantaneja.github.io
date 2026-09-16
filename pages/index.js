@@ -35,8 +35,8 @@ export default function Home({ sprint, posts, featuredProjects, publications }) 
       <Layout>
         {/* ---- hero: flush left, never centered ---- */}
         <section id="hero">
-          <h1>Roshan<br />Taneja</h1>
-          <p className="role">researcher / builder — berkeley, ca</p>
+          <h1 href={siteData.urls.resume}>Roshan<br />Taneja</h1>
+          <p className="role">researcher / student — berkeley, ca</p>
           <ul className="fact-list">
             <li>deployed {impact.units} rainwater harvesting units with the Maasai of Northern Tanzania — {impact.people.toLocaleString('en-US')} people served</li>
             <li>forecasting iceberg drift in the Labrador Sea with Kalman filters</li>
