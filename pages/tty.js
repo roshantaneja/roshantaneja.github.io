@@ -1,6 +1,6 @@
 import Head from 'next/head';
-import { useState, useRef, useEffect, useCallback } from 'react';
-import styles from '../styles/tty.module.css';
+import { useState, useRef, useEffect } from 'react';
+import Layout from '../components/Layout';
 import footerPoemsData from '../data/footerPoems.json';
 
 const PROMPT = 'roshan@roshan.codes:~$ ';
@@ -30,7 +30,7 @@ function runCommand(raw) {
   }
 
   if (lower === 'ls') {
-    return ['tanzania/  icebergs/  bench/  blog/  about/  projects/'];
+    return ['tanzania/  icebergs/  star/  blog/  about/  projects/'];
   }
 
   if (lower === 'cat about.md') {
@@ -80,60 +80,31 @@ function runCommand(raw) {
   return [`${trimmed}: command not found. try: help`];
 }
 
-// Each entry: { type: 'prompt'|'output'|'error'|'gap', text: string }
 const WELCOME = [
-  { type: 'output', text: 'roshan.codes terminal v1.0.0' },
-  { type: 'output', text: "type 'help' for available commands." },
-  { type: 'gap' },
+  'roshan.codes terminal v1.0.0',
+  "type 'help' for available commands.",
+  '',
 ];
 
 export default function Tty() {
   const [lines, setLines] = useState(WELCOME);
   const [input, setInput] = useState('');
-  const outputRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Auto-scroll to bottom when lines change
-  useEffect(() => {
-    if (outputRef.current) {
-      outputRef.current.scrollTop = outputRef.current.scrollHeight;
-    }
-  }, [lines]);
-
-  // Focus input on mount
   useEffect(() => {
     if (inputRef.current) inputRef.current.focus();
   }, []);
 
-  const handleSubmit = useCallback(
-    (e) => {
-      e.preventDefault();
-      const raw = input;
-      const result = runCommand(raw);
-
-      if (result === null) {
-        // clear command
-        setLines(WELCOME);
-      } else {
-        setLines((prev) => [
-          ...prev,
-          { type: 'prompt', text: PROMPT + raw },
-          ...result.map((t) => ({
-            type: t.includes('command not found') ? 'error' : 'output',
-            text: t,
-          })),
-          { type: 'gap' },
-        ]);
-      }
-      setInput('');
-    },
-    [input]
-  );
-
-  // Clicking anywhere in the terminal focuses the input
-  const handleTerminalClick = () => {
-    if (inputRef.current) inputRef.current.focus();
-  };
+  function handleSubmit(e) {
+    e.preventDefault();
+    const result = runCommand(input);
+    if (result === null) {
+      setLines(WELCOME);
+    } else {
+      setLines((prev) => [...prev, PROMPT + input, ...result, '']);
+    }
+    setInput('');
+  }
 
   return (
     <>
@@ -143,69 +114,27 @@ export default function Tty() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <div className={styles.container}>
-        <p className={styles.hint}>{"// type 'help' for commands"}</p>
-
-        <div
-          className={styles.terminal}
-          onClick={handleTerminalClick}
-          role="application"
-          aria-label="Terminal emulator"
-        >
-          {/* macOS-style title bar */}
-          <div className={styles.titlebar} aria-hidden="true">
-            <span className={`${styles.dot} ${styles.dotRed}`} />
-            <span className={`${styles.dot} ${styles.dotYellow}`} />
-            <span className={`${styles.dot} ${styles.dotGreen}`} />
-            <span className={styles.titlebarText}>roshan@roshan.codes: ~</span>
-          </div>
-
-          {/* Output */}
-          <div
-            className={styles.output}
-            ref={outputRef}
-            aria-live="polite"
-            aria-atomic="false"
-            aria-label="Terminal output"
-          >
-            {lines.map((l, i) => {
-              if (l.type === 'gap') return <div key={i} className={styles.lineGap} />;
-              return (
-                <div
-                  key={i}
-                  className={`${styles.line} ${
-                    l.type === 'prompt'
-                      ? styles.linePrompt
-                      : l.type === 'error'
-                      ? styles.lineError
-                      : styles.lineOutput
-                  }`}
-                >
-                  {l.text}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Input row */}
-          <form onSubmit={handleSubmit} className={styles.inputRow} autoComplete="off" spellCheck="false">
-            <label htmlFor="tty-input" className={styles.promptLabel} aria-hidden="true">
-              {PROMPT}
-            </label>
+      <Layout>
+        <section id="tty">
+          <div className="sec-label"><span>tty</span> <small>{"type 'help' for commands"}</small></div>
+          <pre aria-live="polite" aria-label="Terminal output">{lines.join('\n')}</pre>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="tty-input">{PROMPT}</label>
             <input
               id="tty-input"
               ref={inputRef}
               type="text"
-              className={styles.inputField}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              aria-label="Terminal input"
-              autoCapitalize="none"
-              autoCorrect="off"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck="false"
             />
+            {' '}
+            <button type="submit">run →</button>
           </form>
-        </div>
-      </div>
+        </section>
+      </Layout>
     </>
   );
 }

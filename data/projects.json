@@ -2,100 +2,175 @@
   {
     "slug": "statewide-database",
     "name": "Statewide Database",
-    "pitch": "Voter-registration ingestion pipeline in Dagster + DuckDB with Pydantic schema validation.",
+    "pitch": "End-to-end voter-registration ingestion pipeline in Dagster + DuckDB: fixture files flow through Pydantic schema validation and load with category and geography detection, replacing manual checks across multi-format registration files.",
     "role": "backend engineer",
-    "stack": ["python", "dagster", "duckdb", "pydantic"],
-    "tags": ["data"],
-    "github": null,
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "dagster",
+      "duckdb",
+      "pydantic"
+    ],
+    "github": null
+  },
+  {
+    "slug": "star-avionics",
+    "name": "STAR monorepo (Cal STAR)",
+    "pitch": "ESP32-S3 board firmware (PT, TC, RTD, LC, ATCOMM), a packed-binary UDP wire protocol, and a C++/TypeScript ground DAQ pipeline for liquid-engine hotfires across 13 networked boards. Tuned the actuator/valve board's hotfire state machine: heartbeat timeout, abort, and connection-loss transitions.",
+    "role": "team lead & avionics",
+    "stack": [
+      "c++",
+      "esp32-s3",
+      "typescript",
+      "altium"
+    ],
+    "github": "calstar/STAR"
+  },
+  {
+    "slug": "drawmyca",
+    "name": "DrawMyCA",
+    "pitch": "deck.gl community-mapping tool for California redistricting. Renders 102,000 census blocks as a single WebGL layer with Pan, Box, Lasso, and Erase selection on a custom CPU geometry engine, so the smallest blocks select reliably at any zoom. Slated for the redistricting commission's 2030 census cycle.",
+    "role": "built at Statewide Database",
+    "stack": [
+      "typescript",
+      "react",
+      "deck.gl",
+      "maplibre",
+      "vite"
+    ],
+    "github": null
+  },
+  {
+    "slug": "starproject",
+    "name": "STARProject",
+    "pitch": "Cal STAR's internal task tracker. Built the mobile experience so the team can triage tasks, assignees, and blockers from a phone at the test stand.",
+    "role": "contributor",
+    "stack": [
+      "typescript",
+      "react"
+    ],
+    "github": "calstar/STAR"
+  },
+  {
+    "slug": "diablo-star",
+    "name": "Diablo FSW (Cal STAR)",
+    "pitch": "Static-fire ground control stack for a liquid bipropellant engine. Predecessor of the STAR monorepo's DAQ server.",
+    "role": "contributor",
+    "stack": [
+      "c",
+      "cmake",
+      "stm32"
+    ],
+    "github": "calstar/Diablo-FSW"
+  },
+  {
+    "slug": "maji-wells",
+    "name": "Maji Wells — Water Programs",
+    "pitch": "Fundraised $300,000 to deploy 500 rainwater harvesting units serving 30,000 Maasai across Tanzania. 2024 United Nations SDG #6 Award and Children's Peace Prize nomination.",
+    "role": "youth president",
+    "stack": [
+      "field deployment",
+      "fundraising",
+      "gis"
+    ],
+    "github": null
   },
   {
     "slug": "coco",
     "name": "Cost of Colonialism (COCO)",
-    "pitch": "OCR + NLP semantic search over 1600s–1800s Dutch East India Company shipping manifests with embedding-based retrieval.",
+    "pitch": "OCR + NLP semantic search over 1600s–1800s Dutch East India Company shipping manifests with embedding-based retrieval and a historian-facing query UI. Automated entity extraction across archival scans cut manual review from weeks to minutes.",
     "role": "data science researcher",
-    "stack": ["python", "ocr", "nlp", "embeddings"],
-    "tags": ["research", "nlp"],
-    "github": null,
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "ocr",
+      "nlp",
+      "embeddings"
+    ],
+    "github": null
   },
   {
     "slug": "icespy",
     "name": "icespy",
     "pitch": "ICESat-2 photon → Kalman drift forecast pipeline. Powers /icebergs.",
     "role": "built solo",
-    "stack": ["python", "numpy", "scikit-learn", "leaflet"],
-    "tags": ["research"],
-    "github": "roshantaneja/icespy",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "numpy",
+      "scikit-learn",
+      "leaflet"
+    ],
+    "github": "roshantaneja/icespy"
+  },
+  {
+    "slug": "water-vision",
+    "name": "WaTER Vision",
+    "pitch": "Satellite ML models identifying Maasai settlements across 10,000+ image tiles to optimise rainwater harvesting unit placement in Northern Tanzania. NeurIPS 2024 MLSI winner; expanded to new geographies with Harvard's Center for Geographic Analysis.",
+    "role": "research intern, Harvard CGA",
+    "stack": [
+      "python",
+      "computer vision",
+      "google earth engine",
+      "arcgis"
+    ],
+    "github": "roshantaneja/water-vision"
   },
   {
     "slug": "executive-triage",
     "name": "executive-triage",
     "pitch": "LLM-ranked executive decision PWA. Structured prioritization under uncertainty.",
     "role": "built solo",
-    "stack": ["nextjs", "openai", "typescript"],
-    "tags": ["agents"],
-    "github": "roshantaneja/executive-triage",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "nextjs",
+      "openai",
+      "typescript"
+    ],
+    "github": "roshantaneja/executive-triage"
   },
   {
     "slug": "ed-api",
     "name": "ed-api",
     "pitch": "MCP server for Ed Discussion. Deployed and used by Berkeley students.",
     "role": "built solo",
-    "stack": ["python", "fastapi", "mcp"],
-    "tags": ["agents"],
-    "github": "roshantaneja/ed-api",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "fastapi",
+      "mcp"
+    ],
+    "github": "roshantaneja/ed-api"
   },
   {
     "slug": "competitive-programming",
     "name": "competitive-programming",
     "pitch": "[AOC, CCC, Jane St, LeetCode]: Daily algorithmic puzzles and advent calendar solutions.",
     "role": "built solo",
-    "stack": ["python", "java", "c++"],
-    "tags": ["fun"],
-    "github": "roshantaneja/competitive-programming",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "java",
+      "c++"
+    ],
+    "github": "roshantaneja/competitive-programming"
   },
   {
     "slug": "rpi-f1-hud",
     "name": "rpi_f1_terminal_hud",
     "pitch": "F1 live telemetry HUD rendered in the terminal on a Raspberry Pi.",
     "role": "built solo",
-    "stack": ["python", "fastf1", "rich"],
-    "tags": ["fun", "hardware"],
-    "github": "roshantaneja/rpi_f1_terminal_hud",
-    "stars": null,
-    "lastPush": null
-  },
-  {
-    "slug": "diablo-star",
-    "name": "Diablo (Cal STAR)",
-    "pitch": "Static-fire ground control stack for a liquid bipropellant engine.",
-    "role": "contributor (4 commits)",
-    "stack": ["c", "cmake", "stm32"],
-    "tags": ["hardware"],
-    "github": "calstar/Diablo-FSW",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "python",
+      "fastf1",
+      "rich"
+    ],
+    "github": "roshantaneja/rpi_f1_terminal_hud"
   },
   {
     "slug": "this-site",
     "name": "roshan.codes",
     "pitch": "This site. Built with Next.js, MapLibre",
     "role": "built solo",
-    "stack": ["nextjs", "react", "maplibre"],
-    "tags": ["web"],
-    "github": "roshantaneja/roshantaneja.github.io",
-    "stars": null,
-    "lastPush": null
+    "stack": [
+      "nextjs",
+      "react",
+      "maplibre"
+    ],
+    "github": "roshantaneja/roshantaneja.github.io"
   }
 ]

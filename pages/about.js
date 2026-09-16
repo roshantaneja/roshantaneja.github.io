@@ -1,13 +1,12 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import styles from '../styles/About.module.css';
-import Footer from '../components/Footer';
+import Layout from '../components/Layout';
 import PersonSchema from '../components/PersonSchema';
 import siteData from '../data/site.json';
 
 export default function About() {
   return (
-    <div className={styles.container}>
+    <>
       <Head>
         <title>About — Roshan Taneja</title>
         <meta
@@ -19,14 +18,12 @@ export default function About() {
         <PersonSchema />
       </Head>
 
-      <main className={styles.main}>
-        <Link href="/" className={styles.backLink}>&larr; Back to Home</Link>
-        <h1 className={styles.title}>About Me</h1>
-
-        <section className={styles.section}>
+      <Layout>
+        <section id="about">
+          <div className="sec-label"><span>About</span></div>
           <p>
-            I&apos;m a third-year EECS student at UC Berkeley working on geospatial machine
-            learning — using satellite data to answer questions about water. My research
+            I&apos;m a second-year EECS student at UC Berkeley working on geospatial machine
+            learning, using satellite data to answer questions about water. My research
             splits across two hemispheres: Sentinel-2 imagery over the Maasai regions of
             Northern Tanzania, where I helped deploy 500 rainwater harvesting units serving
             30,000 people, and ICESat-2 altimetry over the polar oceans, where I&apos;m
@@ -35,19 +32,19 @@ export default function About() {
           <p>
             The Tanzania work produced a NeurIPS 2024 paper (Machine Learning for Social
             Impact track) and a pending US patent for dwelling detection in satellite
-            imagery. The iceberg tracker is in active development — you can explore it
+            imagery. The iceberg tracker is in active development, you can explore it
             at <Link href="/icebergs">/icebergs</Link>.
           </p>
           <p>
             Outside of research, I write poetry and essays at <Link href="/blog">/blog</Link>.
-            I contribute to Cal STAR&apos;s avionics subteam on the Diablo static-fire engine.
-            I build small hardware projects at <Link href="/bench">/bench</Link>.
+            I lead the avionics subteam at Cal STAR, Berkeley&apos;s rocketry team — boards,
+            firmware, and the hotfire DAQ pipeline, written up at <Link href="/star">/star</Link>.
           </p>
         </section>
 
-        <section className={styles.section}>
-          <h2>Research</h2>
-          <ul className={styles.statsList}>
+        <section id="research">
+          <div className="sec-label"><span>Research</span></div>
+          <ul>
             <li><strong>NeurIPS 2024</strong> — Machine Learning for Social Impact, High School Track winner</li>
             <li><strong>US Patent Pending</strong> 63/703,232 — Dwelling Detection in Satellite Image Data Using a Model</li>
             <li><strong>ML4EO 2024</strong> — Presented at University of Exeter, UK</li>
@@ -55,8 +52,8 @@ export default function About() {
           </ul>
         </section>
 
-        <section className={styles.section}>
-          <h2>Humanitarian Work</h2>
+        <section id="humanitarian">
+          <div className="sec-label"><span>Humanitarian work</span></div>
           <p>
             Over the past five years I&apos;ve raised $300K and deployed 500 rainwater
             harvesting units in the Maasai community of Northern Tanzania, reducing daily
@@ -66,18 +63,16 @@ export default function About() {
           </p>
         </section>
 
-        <section className={styles.section}>
-          <h2>Interests</h2>
-          <ul className={styles.interestsList}>
+        <section id="interests">
+          <div className="sec-label"><span>Interests</span></div>
+          <ul>
             <li>Writing poetry and short fiction</li>
             <li>Competitive programming and algorithmic challenges</li>
             <li>Hardware prototyping — PCB design, embedded systems</li>
             <li>Improv comedy</li>
           </ul>
         </section>
-      </main>
-
-      <Footer />
-    </div>
+      </Layout>
+    </>
   );
 }

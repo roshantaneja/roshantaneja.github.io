@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSHAN TANEJA — DESIGN SOURCE OF TRUTH v0.1</title>
+<style>
+/* ============================================================
+   BRUTALIST DESIGN SOURCE OF TRUTH — v0.1
+   ------------------------------------------------------------
+   THE ENTIRE SPEC:
+
+   1. ONE FONT. The system monospace stack. No webfonts,
+      nothing downloaded, ever.
+   2. TWO COLORS. Near-black ink on concrete off-white paper.
+      (Pure #000-on-#fff glares on a backlit screen; one notch
+      down keeps the contrast, kills the glare. The paper is
+      the color of raw concrete — the material IS the palette.)
+      Links are NOT styled — the browser's defaults (blue /
+      visited purple) are the only other colors, and they are
+      free.
+   3. EVERY LINE IS STRUCTURE. If you see a line, it is a
+      border doing layout work. No decorative rules.
+   4. NOTHING IS CENTERED. The page is flush left. The hero
+      is flush left. Tables are flush left.
+   5. NO: gradients, shadows, border-radius, transitions,
+      animations, webfonts, icons, images*, JavaScript,
+      frameworks, Tailwind.
+      (*images allowed only when the image IS the content,
+      e.g. a research photo. Never decoration.)
+   6. NATIVE ELEMENTS DO THE WORK. <table> for tabular data,
+      <details> for disclosure, <hr> for breaks, default
+      <button>/<input> chrome with a 1px black border.
+   7. PERFORMANCE IS THE AESTHETIC. This file should weigh
+      less than a favicon, and the page states its own weight.
+   8. LET IT BREATHE. Body line-height 1.5, headings tighter.
+      Prose lines never exceed ~62ch and text never touches
+      the edge of the browser. That is the entire cost of
+      readability — about 7 declarations.
+   9. THE COPY IS THE DESIGN. With no imagery and no motion,
+      the writing carries all the personality. Every label is
+      written, not filled in.
+   ============================================================ */
+
+:root {
+  --ink:   #1a1a1a;                   /* near-black — not #000 */
+  --paper: #f3f3ee;                   /* raw concrete — not #fff */
+  --mono:  ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --rule:  1px solid var(--ink);
+  --pad:   clamp(1rem, 3.5vw, 2.5rem); /* text never touches the edge */
+  --measure: 62ch;                     /* max prose line length */
+}
+
+/* ---- reset: only what's needed, nothing clever ---- */
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* links: DELIBERATELY UNSTYLED. browser default blue/purple. */
+
+/* ---- type scale: 4 sizes only ---- */
+h1, h2, h3, p, li, td, th, dt, dd { margin: 0; }
+
+h1 {
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  line-height: 1.0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+h2 {
+  font-size: 1rem;          /* same size as body — hierarchy via */
+  font-weight: 700;          /* weight, caps, and position, not size */
+  text-transform: uppercase;
+}
+h3 { font-size: 1rem; font-weight: 700; }
+small, .dim { font-size: 0.8125rem; }
+
+p { max-width: var(--measure); }
+p + p { margin-top: 0.75rem; }
+
+/* ---- structural grid: every section is a drawn box ---- */
+body > header,
+body > main > section,
+body > footer {
+  border-bottom: var(--rule);
+  padding: var(--pad);
+}
+body > header { border-top: none; }
+
+/* section label row: number left, name right-ish (still not centered) */
+.sec-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.sec-label small { font-weight: 400; text-transform: none; }
+
+/* ---- header / nav ---- */
+nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* ---- hero: flush left, oversized, off-balance on purpose ---- */
+#hero { padding-top: 3rem; padding-bottom: 3rem; }
+#hero .role { margin-top: 0.75rem; font-weight: 400; }
+#hero .fact-list {
+  margin: 2rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--measure);
+}
+#hero .fact-list li { padding: 0.15rem 0; }
+#hero .fact-list li::before { content: "-- "; }
+
+/* ---- tables: the load-bearing element of the whole system ---- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 100ch;   /* tables breathe too — no 200ch rows on ultrawide */
+}
+th, td {
+  border: var(--rule);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+}
+.table-scroll { overflow-x: auto; }
+
+/* ---- two-column zones (collapse to one on narrow) ---- */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.cols > div { padding-right: var(--pad); }
+.cols > div + div {
+  border-left: var(--rule);
+  padding-left: var(--pad);
+  padding-right: 0;
+}
+@media (max-width: 40rem) {
+  .cols { grid-template-columns: 1fr; }
+  .cols > div + div {
+    border-left: none;
+    border-top: var(--rule);
+    padding-left: 0;
+    margin-top: var(--pad);
+    padding-top: var(--pad);
+  }
+}
+
+/* ---- lists ---- */
+ul, ol { margin: 0; padding-left: 1.5rem; }
+li + li { margin-top: 0.25rem; }
+dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.75rem 0; }
+
+/* ---- writing index: date column + title, plain ---- */
+.post-list { list-style: none; padding: 0; }
+.post-list li { display: flex; gap: 1rem; margin-top: 0.35rem; }
+.post-list time { flex: 0 0 auto; }
+
+/* ---- blockquote: a moved margin, not a styled card ---- */
+blockquote {
+  margin: 1rem 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--ink);
+  max-width: var(--measure);
+}
+
+/* ---- code ---- */
+pre {
+  border: var(--rule);
+  padding: 0.75rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+code { font-family: var(--mono); }
+
+/* ---- forms: default chrome, squared off, 1px ink ---- */
+button, input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--rule);
+  border-radius: 0;
+  padding: 0.35rem 0.6rem;
+}
+button { cursor: pointer; }
+button:active { background: var(--ink); color: var(--paper); }
+label { display: block; font-weight: 700; margin-top: 0.75rem; }
+
+/* ---- details: free disclosure, no JS ---- */
+details { border: var(--rule); padding: 0.5rem 0.75rem; max-width: var(--measure); }
+details + details { border-top: none; }
+summary { font-weight: 700; cursor: pointer; }
+
+/* ---- hr: an actual rule ---- */
+hr { border: none; border-top: var(--rule); margin: 1rem 0; }
+
+/* ---- swatches for the spec section ---- */
+.swatch {
+  display: inline-block;
+  width: 3rem; height: 1.5rem;
+  border: var(--rule);
+  vertical-align: middle;
+}
+
+/* ---- skip link: visible when focused, because a11y is not fluff ---- */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.25rem;
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#hero">skip to content</a>
+
+<!-- ============ 00 / HEADER ============ -->
+<header>
+  <nav aria-label="site">
+    <ul>
+      <li><strong>ROSHAN TANEJA</strong></li>
+      <li><a href="#hero">index</a></li>
+      <li><a href="#research">research</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 01 / HERO — flush left, never centered ============ -->
+<section id="hero">
+  <h1>Roshan<br>Taneja</h1>
+  <p class="role">researcher / builder — berkeley, ca</p>
+  <ul class="fact-list">
+    <li>mapping 75 housing units in rural Tanzania from photo metadata</li>
+    <li>forecasting iceberg drift in the Labrador Sea with Kalman filters</li>
+    <li>redistricting data at the UC Berkeley Statewide Database</li>
+    <li>this page is one HTML file, zero JavaScript, 17 KB — less than the gradient-meshed logo on your WordPress site</li>
+  </ul>
+</section>
+
+<!-- ============ 02 / SPEC — the design source of truth ============ -->
+<section id="spec">
+  <div class="sec-label"><span>02 / Spec</span> <small>the rules this page obeys</small></div>
+
+  <div class="cols">
+    <div>
+      <h3>Palette (complete)</h3>
+      <table>
+        <tr><td><span class="swatch" style="background:#1a1a1a"></span></td><td><code>#1a1a1a</code></td><td>ink — near-black, not #000</td></tr>
+        <tr><td><span class="swatch" style="background:#f3f3ee"></span></td><td><code>#f3f3ee</code></td><td>paper — raw concrete, not #fff</td></tr>
+        <tr><td><span class="swatch" style="background:#0000ee"></span></td><td><code>browser</code></td><td>link (unstyled default)</td></tr>
+        <tr><td><span class="swatch" style="background:#551a8b"></span></td><td><code>browser</code></td><td>visited (unstyled default)</td></tr>
+      </table>
+      <p style="margin-top:0.75rem">There is no accent color. The links are the accent, and the browser paints them. Contrast sits one notch below maximum: pure black on pure white doesn't exist in the physical world and glares on a backlit screen. Contrast ratio is still 15:1 — twice the AAA bar.</p>
+    </div>
+    <div>
+      <h3>Type (complete)</h3>
+      <table>
+        <tr><td>font</td><td>system monospace, nothing else</td></tr>
+        <tr><td>display</td><td>clamp(2.5–5.5rem), 700, caps</td></tr>
+        <tr><td>heading</td><td>1rem, 700, caps — same size as body</td></tr>
+        <tr><td>body</td><td>1rem / 1.5</td></tr>
+        <tr><td>small</td><td>0.8125rem</td></tr>
+        <tr><td>measure</td><td>max 62ch per line</td></tr>
+      </table>
+      <p style="margin-top:0.75rem">Hierarchy comes from weight, caps, and position — not from a ladder of font sizes.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <h3>Forbidden</h3>
+  <p>gradients · shadows · border-radius · transitions · webfonts · icon sets · stock images · centered heroes · Tailwind · JavaScript · smooth-scroll · custom cursors · fade-on-scroll · screen-height heroes that say one word</p>
+
+  <hr>
+
+  <h3>Readability (the whole cost, ~7 declarations)</h3>
+  <table>
+    <tr><td>body leading</td><td>1.5 — lines that aren't married shouldn't be humping</td></tr>
+    <tr><td>heading leading</td><td>tighter (1.0 on the display size)</td></tr>
+    <tr><td>body size</td><td>16px minimum — small type is for print</td></tr>
+    <tr><td>measure</td><td>62ch prose, 100ch tables — nobody reads a 200ch line</td></tr>
+    <tr><td>margins</td><td>text never touches the browser edge, ever</td></tr>
+  </table>
+</section>
+
+<!-- ============ 03 / NOW ============ -->
+<section id="now">
+  <div class="sec-label"><span>03 / Now</span> <small>updated 2026-09</small></div>
+  <dl>
+    <dt>Current sprint</dt>
+    <dd>rebuilding roshan.codes as a brutalist single-file system</dd>
+    <dt>Reading</dt>
+    <dd><a href="https://brutalist-web.design">Guidelines for Brutalist Web Design</a>, David Bryant Copeland</dd>
+    <dt>Location</dt>
+    <dd>Berkeley, CA (UTC−7)</dd>
+  </dl>
+</section>
+
+<!-- ============ 04 / RESEARCH ============ -->
+<section id="research">
+  <div class="sec-label"><span>04 / Research</span></div>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Site</th><th>Coordinates</th><th>What</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="#">Tanzania</a></td>
+        <td>−3.36, 36.63</td>
+        <td>75 housing units mapped from geotagged photos; timeline of build-out 2019–2026</td>
+        <td>active</td>
+      </tr>
+      <tr>
+        <td><a href="#">Labrador Sea</a></td>
+        <td>58.00, −55.00</td>
+        <td>iceberg drift forecasting — Kalman filter covariance cones over mock beacon data</td>
+        <td>active</td>
+      </tr>
+      <tr>
+        <td><a href="#">Berkeley</a></td>
+        <td>37.87, −122.26</td>
+        <td>Statewide Database — California redistricting data infrastructure</td>
+        <td>active</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 05 / PROJECTS ============ -->
+<section id="projects">
+  <div class="sec-label"><span>05 / Projects</span></div>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Stack</th><th>One line</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="#">units.geojson</a></td><td>node, exif</td><td>build script that turns photo filenames into a map layer</td></tr>
+      <tr><td><a href="#">icespy</a></td><td>python, kalman</td><td>drift forecast pipeline, ellipses not promises</td></tr>
+      <tr><td><a href="#">view-counter</a></td><td>edge, redis</td><td>counts views, returns null silently when unconfigured — as it should</td></tr>
+      <tr><td><a href="#">this page</a></td><td>html, css</td><td>the design system you are currently reading</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 06 / WRITING ============ -->
+<section id="writing">
+  <div class="sec-label"><span>06 / Writing</span> <small>newest first</small></div>
+  <ul class="post-list">
+    <li><time datetime="2026-08-30">2026-08-30</time> <a href="#">Dagster: drop and walk away</a></li>
+    <li><time datetime="2026-07-14">2026-07-14</time> <a href="#">The map is not the timeline</a></li>
+    <li><time datetime="2026-05-02">2026-05-02</time> <a href="#">Covariance is a shape you can draw</a></li>
+    <li><time datetime="2026-03-18">2026-03-18</time> <a href="#">Notes on counting things that move</a></li>
+    <li><time datetime="2026-01-09">2026-01-09</time> <a href="#">A poem about backfill jobs</a></li>
+  </ul>
+  <p style="margin-top:0.75rem"><a href="#">all posts →</a></p>
+</section>
+
+<!-- ============ 07 / EXPERIENCE ============ -->
+<section id="experience">
+  <div class="sec-label"><span>07 / Experience</span></div>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th>Years</th><th>Org</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2025–</td><td>UC Berkeley Statewide Database</td><td>data engineering</td></tr>
+      <tr><td>2019–</td><td>Maasai mapping project, Tanzania</td><td>founder / field research</td></tr>
+      <tr><td>2024–</td><td>IceSpy</td><td>drift modeling</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:0.75rem"><a href="#">resume.pdf</a> (one page, also monospace)</p>
+</section>
+
+<!-- ============ 08 / ELEMENTS — specimen of every primitive ============ -->
+<section id="elements">
+  <div class="sec-label"><span>08 / Elements</span> <small>every primitive the site may use</small></div>
+
+  <div class="cols">
+    <div>
+      <h3>Text</h3>
+      <p>A paragraph holds at most 62 characters per line. <a href="#">A link looks like this</a> and a <a href="#visited-demo" id="visited-demo">visited link</a> goes purple because the browser says so. <strong>Bold is emphasis.</strong> <em>Italic is a foreign phrase or a title.</em> <code>code is code</code>.</p>
+
+      <blockquote>
+        <p>Websites are places. They are constructed. They age. — Malte Müller</p>
+      </blockquote>
+
+      <pre><code>$ wc -c brutalist.html
+17535 brutalist.html</code></pre>
+
+      <h3 style="margin-top:1rem">Disclosure (native, no JS)</h3>
+      <details>
+        <summary>How is this page built?</summary>
+        <p>One HTML file. One style block. No build step. View source — that is the documentation.</p>
+      </details>
+      <details>
+        <summary>Why monospace?</summary>
+        <p>One font, shipped with the operating system, equally at home in a table of coordinates and a poem.</p>
+      </details>
+    </div>
+
+    <div>
+      <h3>Form controls</h3>
+      <form action="#" method="get">
+        <label for="f-email">email</label>
+        <input id="f-email" type="email" name="email" placeholder="you@example.com" required>
+        <label for="f-topic">topic</label>
+        <select id="f-topic" name="topic">
+          <option>research</option>
+          <option>projects</option>
+          <option>other</option>
+        </select>
+        <label for="f-msg">message</label>
+        <textarea id="f-msg" name="msg" rows="3" cols="30"></textarea>
+        <p style="margin-top:0.75rem"><button type="submit">send →</button></p>
+      </form>
+
+      <h3 style="margin-top:1rem">Lists</h3>
+      <ul>
+        <li>unordered item</li>
+        <li>another item
+          <ul><li>nested, same rules</li></ul>
+        </li>
+      </ul>
+      <ol>
+        <li>ordered item</li>
+        <li>second item</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 / CONTACT ============ -->
+<section id="contact">
+  <div class="sec-label"><span>09 / Contact</span></div>
+  <ul>
+    <li>email — <a href="mailto:rytaneja@gmail.com">rytaneja@gmail.com</a></li>
+    <li>github — <a href="https://github.com/roshantaneja">github.com/roshantaneja</a></li>
+    <li>linkedin — <a href="https://www.linkedin.com/in/roshan-taneja/">linkedin.com/in/roshan-taneja</a></li>
+    <li>feed — <a href="/feed.xml">feed.xml</a> (atom)</li>
+  </ul>
+</section>
+
+</main>
+
+<!-- ============ 10 / FOOTER ============ -->
+<footer>
+  <p>© 2026 roshan taneja · hand-written html · no tracking, no javascript, no cookies · <a href="#hero">top ↑</a></p>
+  <p><small>the grid you can see is the grid that is actually there. websites aren't broken by default — you break them.</small></p>
+</footer>
+
+</body>
+</html>

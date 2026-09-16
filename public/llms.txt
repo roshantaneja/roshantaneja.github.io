@@ -1,12 +1,14 @@
 # Roshan Taneja
 
-> Third-year EECS student at UC Berkeley working on geospatial machine learning — using satellite data to answer questions about water, across two hemispheres.
+> EECS student at UC Berkeley working on geospatial machine learning and data infrastructure — satellite data to answer questions about water across two hemispheres, voter-registration pipelines and redistricting tools at the Statewide Database, and rocket avionics with Cal STAR.
 
-Roshan Taneja is a third-year Electrical Engineering and Computer Sciences student at UC Berkeley. The research splits across two hemispheres: Sentinel-2 imagery over the Maasai regions of Northern Tanzania, where dwelling-detection models guide the placement of rainwater harvesting units; and ICESat-2 photon-counting altimetry over the polar oceans, where a Kalman-filter pipeline forecasts the drift of calved icebergs in the Labrador Sea.
+Roshan Taneja is an Electrical Engineering and Computer Sciences student at UC Berkeley (Controls/Robotics track, class of 2028). The research splits across two hemispheres: Sentinel-2 imagery over the Maasai regions of Northern Tanzania, where dwelling-detection models guide the placement of rainwater harvesting units; and ICESat-2 photon-counting altimetry over the polar oceans, where a Kalman-filter pipeline forecasts the drift of calved icebergs in the Labrador Sea.
 
-The Tanzania work won the NeurIPS 2024 Machine Learning for Social Impact high-school track (1 of 4 winners, presented in Vancouver), produced a pending US patent (63/703,232, "Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement"), and was presented as the sole high-school keynote at ML4EO 2024 at the University of Exeter, UK. Two papers were published in the National High School Journal of Science (Oct 2024 and Dec 2024). The research grew out of five years of humanitarian work with the Maasai community: roughly $300K raised and ~550 rainwater harvesting units deployed, cutting daily water collection time from about 9 hours to under 2 for 30,000 people.
+The Tanzania work won the NeurIPS 2024 Machine Learning for Social Impact high-school track (1 of 4 winners, presented in Vancouver), produced an approved provisional US patent (63/703,232, "Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement"), was presented as the sole high-school keynote at ML4EO 2024 at the University of Exeter, UK, and was shown as a poster at the AICC workshop at eurIPS 2025 in Copenhagen. It continued as a research internship at Harvard's Center for Geographic Analysis (2024–2025), scaling settlement-detection models across 10,000+ image tiles and expanding them to new geographies. Two papers were published in the National High School Journal of Science (Oct 2024 and Dec 2024). The research grew out of five years of humanitarian work with the Maasai community as Youth President of Maji Wells' water programs: roughly $300K raised and ~500 rainwater harvesting units deployed, cutting daily water collection time from about 9 hours to under 2 for 30,000 people — recognised with the 2024 United Nations SDG #6 Award and a Children's Peace Prize nomination.
 
-Outside research: contributing member of Cal STAR's avionics subteam on the Diablo liquid-bipropellant static-fire ground control stack, hardware builder (Bench-1, an ESP32-S3 telemetry tag with LoRa downlink), competitive programmer, and writer of poetry, short fiction, and essays. Primary languages: Python for ML and data, JavaScript/TypeScript for web, C for embedded, some Java for competitive programming. Not currently taking freelance or consulting work; open to research collaborations via GitHub or LinkedIn.
+Since 2026 Roshan is a backend engineer at the UC Berkeley Statewide Database: an end-to-end voter-registration ingestion pipeline in Dagster + DuckDB with Pydantic schema validation and automatic category/geography detection, and DrawMyCA, a deck.gl community-mapping tool that renders 102,000 census blocks as a single WebGL layer with Pan/Box/Lasso/Erase selection on a custom CPU geometry engine, slated for the redistricting commission's 2030 census cycle. Earlier (2024–2025) he was a data science researcher with Cost of Colonialism (COCO), building OCR + NLP semantic search over 1600s–1800s Dutch East India Company shipping manifests.
+
+Outside research: team lead and avionics engineer at Cal STAR (Space Technologies and Rocketry) — custom PCBs in Altium for high-power rockets (~30,000 ft apogee), ESP32-S3 board firmware (PT, TC, RTD, LC, ATCOMM), a packed-binary UDP wire protocol, and a C++/TypeScript ground DAQ pipeline for liquid-engine hotfires across 13 networked boards; competitive programmer, and writer of poetry, short fiction, and essays. Primary languages: Python for ML and data, JavaScript/TypeScript for web, C/C++ for embedded, some Java for competitive programming; also SQL, Rust, and CUDA. Not currently taking freelance or consulting work; open to research collaborations via GitHub or LinkedIn.
 
 This site (roshan.codes) is a Next.js 14 app deployed on Vercel; source is public.
 
@@ -19,18 +21,22 @@ This site (roshan.codes) is a Next.js 14 app deployed on Vercel; source is publi
 - [ML4EO 2024 paper (local PDF)](https://roshan.codes/pubs/ml_eo_paper.pdf): Machine Learning for Earth Observation, University of Exeter, UK.
 - [Rainwater harvesting impact paper (local PDF)](https://roshan.codes/pubs/rhu_impact_paper.pdf): Local copy of the impact study.
 - [icespy](https://github.com/roshantaneja/icespy): Source for the ICESat-2 photon → Kalman drift forecast pipeline powering /icebergs.
+- [water-vision](https://github.com/roshantaneja/water-vision): Source for the Sentinel-2 settlement-detection models behind the Tanzania work (NeurIPS 2024 MLSI winner; extended at Harvard CGA across 10,000+ tiles).
 
 ## Projects
 
 - [Projects index](https://roshan.codes/projects): Full grid with stacks, roles, and tags.
-- [Statewide Database](https://roshan.codes/projects): Voter-registration ingestion pipeline in Dagster + DuckDB with Pydantic schema validation (backend engineer; no public repo).
-- [Cost of Colonialism (COCO)](https://roshan.codes/projects): OCR + NLP semantic search over 1600s–1800s Dutch East India Company shipping manifests with embedding-based retrieval (data science researcher; no public repo).
+- [Statewide Database](https://roshan.codes/projects): End-to-end voter-registration ingestion pipeline in Dagster + DuckDB — Pydantic schema validation, automatic category and geography detection across multi-format registration files (backend engineer, 2026–present; no public repo).
+- [DrawMyCA](https://roshan.codes/blog/24_drawing_communities_on_a_map): deck.gl community-mapping tool for California redistricting — 102,000 census blocks in one WebGL layer, Pan/Box/Lasso/Erase selection on a custom CPU geometry engine, slated for the redistricting commission's 2030 census cycle (built at the Statewide Database; no public repo).
+- [STAR monorepo (Cal STAR)](https://github.com/calstar/STAR): ESP32-S3 board firmware, packed-binary UDP wire protocol, and C++/TypeScript ground DAQ pipeline for liquid-engine hotfires across 13 networked boards; actuator/valve board hotfire state machine (heartbeat timeout, abort, connection-loss); mobile experience for STARProject, the team's internal task tracker (team lead & avionics).
+- [Maji Wells — Water Programs](https://roshan.codes/tanzania): Youth President, 2021–2025 — $300,000 fundraised, ~500 rainwater harvesting units serving 30,000 Maasai; 2024 UN SDG #6 Award and Children's Peace Prize nomination.
+- [Cost of Colonialism (COCO)](https://roshan.codes/projects): OCR + NLP semantic search over 1600s–1800s Dutch East India Company shipping manifests with embedding-based retrieval and a historian-facing query UI; automated entity extraction cut manual review from weeks to minutes (data science researcher, 2024–2025; no public repo).
 - [executive-triage](https://github.com/roshantaneja/executive-triage): LLM-ranked executive decision PWA — structured prioritization under uncertainty (Next.js, OpenAI, TypeScript).
 - [ed-api](https://github.com/roshantaneja/ed-api): MCP server for Ed Discussion, deployed and used by Berkeley students (Python, FastAPI, MCP).
 - [competitive-programming](https://github.com/roshantaneja/competitive-programming): Advent of Code, CCC, Jane Street, and LeetCode solutions.
 - [rpi_f1_terminal_hud](https://github.com/roshantaneja/rpi_f1_terminal_hud): F1 live telemetry HUD rendered in the terminal on a Raspberry Pi.
-- [Diablo (Cal STAR)](https://github.com/calstar/Diablo-FSW): Static-fire ground control firmware for a liquid bipropellant engine — small contributions; board design credit belongs to the STAR avionics leads.
-- [Bench — hardware lab](https://roshan.codes/bench): Bench-1 ESP32-S3 telemetry tag (BMP390, LIS3DH, LoRa SX1262, microSD, LiPo) and Cal STAR Diablo attribution.
+- [Diablo FSW (Cal STAR)](https://github.com/calstar/Diablo-FSW): Earlier static-fire ground control firmware for the Diablo liquid bipropellant engine — small contributions; superseded by the STAR monorepo's DAQ server.
+- [STAR — Cal Space Technologies and Rocketry](https://roshan.codes/star): The club (18 vehicles, 3 liquid engines, 27,326 ft record, 7 subteams, full launch history), the calstar/STAR software monorepo (DAQ server, board firmware, wire protocol, engine optimizer, P&ID designer, feed-system simulator, Onshape CM viewer, task tracker, deploy stack), the hotfire pipeline, and my role as team lead & avionics.
 - [roshan.codes source](https://github.com/roshantaneja/roshantaneja.github.io): This site — Next.js 14, MapLibre GL, CSS Modules, data-driven from JSON.
 
 ## Writing
@@ -53,7 +59,7 @@ This site (roshan.codes) is a Next.js 14 app deployed on Vercel; source is publi
 
 ## Site
 
-- [Home](https://roshan.codes/): Mission-control hero deck — clock, GitHub activity, research-footprint globe, research ledger, latest post, humanitarian impact counters.
+- [Home](https://roshan.codes/): Single-page index — now, research table, featured projects, publications, writing, contact.
 - [About](https://roshan.codes/about): Research summary, awards, humanitarian work, interests.
 - [FAQ](https://roshan.codes/faq): Direct answers on research, collaborations, Cal STAR, languages, and how the site is built.
 - [Resume (PDF)](https://roshan.codes/resume/Roshan%20Taneja%20Resume.pdf): Current CV.

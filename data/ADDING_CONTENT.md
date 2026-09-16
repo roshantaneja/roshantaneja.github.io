@@ -18,7 +18,7 @@ tags:
 ---
 ```
 
-Optional frontmatter: `series: "series-slug"`, `seriesLabel: "Human Label"`, `recite: true` (enables recite cursor for poetry). Tag and series pages are auto-generated at build time — no code changes needed.
+Optional frontmatter: `series: "series-slug"`, `seriesLabel: "Human Label"`, `recite: true` (still parsed by `lib/posts-index.js` but currently unused — the recite cursor was removed in the brutalist redesign). Tag and series pages are auto-generated at build time — no code changes needed.
 
 ## New publication
 
@@ -27,14 +27,13 @@ Add an entry to `data/publications.json`:
 ```json
 {
   "award": "Best Paper",
-  "category": "Conference",
   "href": "https://...",
   "title": "Paper Title",
   "bullets": ["Key finding one", "Key finding two"]
 }
 ```
 
-Appears on the homepage Publications grid and Research Ledger tile automatically.
+Appears in the homepage Publications section automatically (entries with a null `title` or empty `bullets` are skipped).
 
 ## New featured project
 
@@ -44,9 +43,11 @@ Add to `data/featured-projects.json`:
 { "href": "https://...", "title": "Project Name", "blurb": "One-line description.", "external": true }
 ```
 
+Appears as a row in the homepage Projects table.
+
 ## New /projects entry
 
-Add to `data/projects.json` (drives the `/projects` grid):
+Add to `data/projects.json` (drives the `/projects` table):
 
 ```json
 {
@@ -55,12 +56,11 @@ Add to `data/projects.json` (drives the `/projects` grid):
   "pitch": "One-line description of what it does.",
   "role": "built solo",
   "stack": ["nextjs", "python"],
-  "tags": ["web"],
-  "github": "user/repo",
-  "stars": null,
-  "lastPush": null
+  "github": "user/repo"
 }
 ```
+
+`github` may be `null` — the name then renders as plain text instead of a link.
 
 ## New research site
 
@@ -72,30 +72,13 @@ Add to `data/research-footprints.json`:
   "label": "Display Label",
   "lat": 0.0,
   "lng": 0.0,
-  "color": "#hex",
   "href": "/my-site",
-  "bridgeLabel": "Eyebrow Text",
-  "bridgeTitle": "Card Headline",
+  "bridgeTitle": "Short Project Title",
   "bridgeSub": "Instrument · Region"
 }
 ```
 
-A dot appears on the homepage globe and a card appears in HemisphereBridge on all other research pages automatically. Then create `pages/my-site.js` for the actual page and pass `currentSlug="my-site"` to `<HemisphereBridge>`.
-
-**Globe dot only (no dedicated page).** Omit the three `bridge*` fields and point `href` at an existing route. HemisphereBridge skips entries without `bridgeTitle`, so you get the dot without an empty card — this is how the Berkeley / Statewide Database footprint works:
-
-```json
-{
-  "slug": "statewide-database",
-  "label": "Berkeley, CA",
-  "lat": 37.8724,
-  "lng": -122.2595,
-  "color": "#4ade80",
-  "href": "/projects"
-}
-```
-
-Pick a `color` distinct from the ones already in use (`#ff7849`, `#7dd3fc`, `#4ade80`). Note that `styles.bridge` is a fixed `1fr auto 1fr` grid built for exactly two cards flanking the divider, so adding a **third** full bridge entry needs a CSS change in `styles/icebergs.module.css` too.
+A row appears in the homepage Research table automatically: `label` links to `href`, `lat`/`lng` fill the Coordinates column, and `bridgeTitle` + `bridgeSub` fill the "What" column. Declare both `bridge*` fields for a new site — entries without `bridgeTitle` fall back to a hardcoded Statewide Database description in `pages/index.js`. Then create `pages/my-site.js` for the actual page.
 
 ## Update the machine-readable summary (`public/llms.txt`)
 
@@ -111,9 +94,9 @@ Edit the single line in `data/sprint.md`.
 
 Edit `data/site.json`.
 
-## Change homepage hero tile labels or copy
+## Change homepage hero copy
 
-Edit `data/hero.json`.
+The hero is inline JSX in `pages/index.js`.
 
 ## Change impact counter values
 

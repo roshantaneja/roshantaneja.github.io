@@ -2,11 +2,9 @@
   {
     "slug": "tanzania",
     "label": "Arusha, TZ",
-    "lat": -2.0,
+    "lat": -2,
     "lng": 35.5,
-    "color": "#ff7849",
     "href": "/tanzania",
-    "bridgeLabel": "Tropical Scarcity",
     "bridgeTitle": "Rainwater for the Maasai",
     "bridgeSub": "Sentinel-2 · Northern Tanzania"
   },
@@ -15,10 +13,7 @@
     "label": "Labrador Sea",
     "lat": 55,
     "lng": -52,
-    "color": "#7dd3fc",
     "href": "/icebergs",
-    "pulseDelay": true,
-    "bridgeLabel": "Polar Excess",
     "bridgeTitle": "Calving in the Labrador Sea",
     "bridgeSub": "ICESat-2 · 55–65°N"
   },
@@ -27,7 +22,6 @@
     "label": "Berkeley, CA",
     "lat": 37.8724,
     "lng": -122.2595,
-    "color": "#dade60",
     "href": "/blog/24_drawing_communities_on_a_map"
   }
 ]

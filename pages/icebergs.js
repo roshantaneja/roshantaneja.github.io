@@ -2,80 +2,18 @@
  * pages/icebergs.js
  *
  * ICESat-2 Iceberg Tracking Pipeline page.
- * Showcases Kalman filter drift forecasting with mock data.
- *
- * getStaticProps reads mock data from public/data/icebergs/ at build time.
- * IcebergMap is dynamically imported with ssr:false (MapLibre requires window).
- * MapLibre CSS is injected via <link> in <Head> to avoid Next.js global-CSS restriction.
+ * Kalman filter drift forecasts rendered as plain tables — the numbers
+ * are the content. Data is mock JSON read from public/data/icebergs/
+ * at build time.
  */
 
-import { useState, useEffect, useRef } from 'react'
-import dynamic from 'next/dynamic'
 import Head from 'next/head'
 import Link from 'next/link'
 import path from 'path'
 import fs from 'fs'
-import styles from '../styles/icebergs.module.css'
-import TimeScrubber from '../components/icebergs/TimeScrubber'
-import IcebergPanel from '../components/icebergs/IcebergPanel'
-import HemisphereBridge from '../components/icebergs/HemisphereBridge'
-import Footer from '../components/Footer'
+import Layout from '../components/Layout'
+import siteData from '../data/site.json'
 
-// Loading placeholder uses styles.mapWrap so mobile breakpoint height matches
-// the fully-loaded map (avoids layout shift on narrow viewports).
-function MapLoadingPlaceholder() {
-  return (
-    <div className={styles.mapWrap}>
-      <div className={styles.mapPlaceholder}>
-        <div className={styles.mapPlaceholderSpinner} />
-        Loading map&hellip;
-      </div>
-    </div>
-  )
-}
-
-// Dynamic import — MapLibre references window/document and cannot run server-side
-const IcebergMap = dynamic(
-  () => import('../components/icebergs/IcebergMap'),
-  {
-    ssr: false,
-    loading: () => <MapLoadingPlaceholder />,
-  }
-)
-
-// ---------------------------------------------------------
-// Count-up hook for hero stats
-// ---------------------------------------------------------
-function useCountUp(target, duration = 1400) {
-  const [value, setValue] = useState(0)
-  const rafRef = useRef(null)
-  const startRef = useRef(null)
-
-  useEffect(() => {
-    startRef.current = null
-
-    function step(ts) {
-      if (!startRef.current) startRef.current = ts
-      const elapsed = ts - startRef.current
-      const progress = Math.min(elapsed / duration, 1)
-      // Ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setValue(Math.round(eased * target))
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(step)
-      }
-    }
-
-    rafRef.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(rafRef.current)
-  }, [target, duration])
-
-  return value
-}
-
-// ---------------------------------------------------------
-// getStaticProps — reads mock data at build time
-// ---------------------------------------------------------
 export async function getStaticProps() {
   const dataDir = path.join(process.cwd(), 'public', 'data', 'icebergs')
 
@@ -97,139 +35,130 @@ export async function getStaticProps() {
   }
 }
 
-// ---------------------------------------------------------
-// Page component
-// ---------------------------------------------------------
+function fmtPos([lng, lat]) {
+  return `${lat.toFixed(2)}, ${lng.toFixed(2)}`
+}
+
 export default function Icebergs({ summary, tracks, forecasts, pageConfig }) {
-  const [selectedDate, setSelectedDate] = useState(() => new Date())
-  const [selectedTrackId, setSelectedTrackId] = useState(null)
-
-  // Count-up animations for stats
-  const km2Count = useCountUp(summary.total_km2_tracked, 1600)
-  const trackCount = useCountUp(summary.active_tracks, 900)
-
-  function handleTrackClick(trackId) {
-    setSelectedTrackId(trackId)
-  }
-
-  function handleEllipseClick(trackId) {
-    setSelectedTrackId(trackId)
-  }
-
-  function handlePanelClose() {
-    setSelectedTrackId(null)
-  }
-
-  const lastRefreshed = new Date(summary.last_refreshed).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
+  const { hero } = pageConfig
 
   return (
-    <div className={styles.page}>
+    <>
       <Head>
-        <title>{pageConfig.hero.pageTitle}</title>
-        <meta
-          name="description"
-          content={pageConfig.hero.metaDescription}
-        />
+        <title>{hero.pageTitle}</title>
+        <meta name="description" content={hero.metaDescription} />
         <link rel="icon" href="/favicon.ico" />
-        {/* MapLibre CSS injected here to avoid Next.js global-CSS-from-non-_app restriction */}
-        <link
-          rel="stylesheet"
-          href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css"
-        />
       </Head>
 
-      {/* Back navigation */}
-      <Link href="/" className={styles.backLink}>
-        &larr; Home
-      </Link>
-
-      {/* Hero */}
-      <section className={styles.hero}>
-        <div className={styles.heroEyebrow}>{pageConfig.hero.eyebrow}</div>
-        <h1 className={styles.heroTitle}>{pageConfig.hero.title}</h1>
-        <p className={styles.heroSub}>{pageConfig.hero.sub}</p>
-
-        {/* Stat strip */}
-        <div className={styles.statStrip}>
-          <div className={styles.statCard}>
-            <div className={`${styles.statValue} ${styles.statValueAccent}`}>
-              {km2Count.toLocaleString()}
-            </div>
-            <div className={styles.statLabel}>{pageConfig.hero.statLabels.km2Tracked}</div>
+      <Layout>
+        {/* ---- masthead ---- */}
+        <section id="masthead">
+          <div className="sec-label">
+            <span>Research / Icebergs</span>
+            <small>{hero.eyebrow}</small>
           </div>
-          <div className={styles.statCard}>
-            <div className={styles.statValue}>{trackCount}</div>
-            <div className={styles.statLabel}>{pageConfig.hero.statLabels.activeTracks}</div>
+          <h1>{hero.title}</h1>
+          <p style={{ marginTop: '0.75rem' }}>{hero.sub}</p>
+          <div className="table-scroll" style={{ marginTop: '0.75rem' }}>
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">{hero.statLabels.km2Tracked}</th>
+                  <td>{summary.total_km2_tracked.toLocaleString('en-US')}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{hero.statLabels.activeTracks}</th>
+                  <td>{summary.active_tracks}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{hero.statLabels.meanDrift}</th>
+                  <td>{summary.mean_drift_speed_km_day}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{hero.statLabels.lastRefreshed}</th>
+                  <td>{summary.last_refreshed}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div className={styles.statCard}>
-            <div className={styles.statValue}>{summary.mean_drift_speed_km_day}</div>
-            <div className={styles.statLabel}>{pageConfig.hero.statLabels.meanDrift}</div>
+        </section>
+
+        {/* ---- active tracks ---- */}
+        <section id="tracks">
+          <div className="sec-label"><span>Active tracks</span> <small>ICESat-2 passes</small></div>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Track</th>
+                  <th>Area km²</th>
+                  <th>Freeboard m</th>
+                  <th>Confidence</th>
+                  <th>Last position</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tracks.features.map((f) => {
+                  const coords = f.geometry.coordinates
+                  return (
+                    <tr key={f.properties.track_id}>
+                      <td>{f.properties.track_id}</td>
+                      <td>{f.properties.area_km2}</td>
+                      <td>{f.properties.freeboard_m}</td>
+                      <td>{f.properties.confidence}</td>
+                      <td>{fmtPos(coords[coords.length - 1])}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
           </div>
-          <div className={styles.statCard}>
-            <div className={styles.statValue} style={{ fontSize: '1.1rem', paddingTop: '0.3rem' }}>
-              {lastRefreshed}
-            </div>
-            <div className={styles.statLabel}>{pageConfig.hero.statLabels.lastRefreshed}</div>
+        </section>
+
+        {/* ---- drift forecasts ---- */}
+        <section id="forecasts">
+          <div className="sec-label"><span>Drift forecasts</span> <small>Kalman covariance, not promises</small></div>
+          <p>
+            Each row is a forecast horizon: the filter&apos;s mean position and the
+            1σ error ellipse (major × minor axes, in km). The ellipse grows with
+            the horizon — that growth is the honest part of the forecast.
+          </p>
+          <div className="table-scroll" style={{ marginTop: '0.75rem' }}>
+            <table>
+              <thead>
+                <tr>
+                  <th>Track</th>
+                  <th>Horizon</th>
+                  <th>Mean position</th>
+                  <th>σ ellipse km</th>
+                </tr>
+              </thead>
+              <tbody>
+                {forecasts.flatMap((fc) =>
+                  fc.horizon.map((h) => (
+                    <tr key={`${fc.track_id}-${h.day}`}>
+                      <td>{fc.track_id}</td>
+                      <td>+{h.day}d</td>
+                      <td>{fmtPos(h.mean)}</td>
+                      <td>{h.sigma_major_km} × {h.sigma_minor_km}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Map legend */}
-      <div className={styles.legend}>
-        <div className={styles.legendItem}>
-          <div className={styles.legendLine} />
-          <span>ICESat-2 track</span>
-        </div>
-        <div className={styles.legendItem}>
-          <div className={styles.legendEllipse1} />
-          <span>+1d forecast</span>
-        </div>
-        <div className={styles.legendItem}>
-          <div className={styles.legendEllipse7} />
-          <span>+7d forecast</span>
-        </div>
-        <div className={styles.legendItem}>
-          <div className={styles.legendEllipse14} />
-          <span>+14d forecast</span>
-        </div>
-        <div className={styles.legendItem}>
-          <div className={styles.legendEllipse30} />
-          <span>+30d forecast</span>
-        </div>
-      </div>
-
-      {/* Main content: map + panel */}
-      <div className={styles.contentRow}>
-        <div className={styles.mapCol}>
-          <IcebergMap
-            tracks={tracks}
-            forecasts={forecasts}
-            onTrackClick={handleTrackClick}
-            onEllipseClick={handleEllipseClick}
-            mapConfig={pageConfig?.map}
-          />
-
-          <div className={styles.scrubberWrap}>
-            <TimeScrubber value={selectedDate} onChange={setSelectedDate} />
-          </div>
-        </div>
-
-        <IcebergPanel
-          trackId={selectedTrackId}
-          tracks={tracks}
-          forecasts={forecasts}
-          onClose={handlePanelClose}
-        />
-      </div>
-
-      {/* Hemisphere bridge footer */}
-      <HemisphereBridge currentSlug="icebergs" />
-
-      <Footer />
-    </div>
+        {/* ---- pipeline ---- */}
+        <section id="pipeline">
+          <div className="sec-label"><span>Pipeline</span></div>
+          <ul>
+            <li>source — <a href={`https://github.com/${siteData.owner.github}/icespy`}>github.com/{siteData.owner.github}/icespy</a></li>
+            <li>data — mock beacon JSON until the real pipeline publishes releases</li>
+            <li>sister site — <Link href="/tanzania">Rainwater for the Maasai</Link> (tropical scarcity to this page&apos;s polar excess)</li>
+          </ul>
+        </section>
+      </Layout>
+    </>
   )
 }

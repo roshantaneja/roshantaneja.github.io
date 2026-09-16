@@ -1,126 +1,214 @@
-@import './tokens.css';
-@import 'highlight.js/styles/atom-one-dark.css';
+/* ============================================================
+   BRUTALIST DESIGN SOURCE OF TRUTH — v0.1
+   ------------------------------------------------------------
+   The single stylesheet for the whole site. Every rule below is
+   taken from styles/brutalist.html (the design source of truth).
+   If an element is not in that file, it is not on this site.
+
+   1. ONE FONT. The system monospace stack.
+   2. TWO COLORS. Near-black ink on concrete off-white paper.
+      Links are NOT styled — browser defaults are the accent.
+   3. EVERY LINE IS STRUCTURE. Borders do layout work only.
+   4. NOTHING IS CENTERED.
+   5. NO: gradients, shadows, border-radius, transitions,
+      animations, webfonts, icons. Images only when the image
+      IS the content.
+   6. NATIVE ELEMENTS DO THE WORK.
+   7. PERFORMANCE IS THE AESTHETIC.
+   8. LET IT BREATHE. 62ch prose, 100ch tables, padded edges.
+   9. THE COPY IS THE DESIGN.
+   ============================================================ */
 
 :root {
-  color-scheme: dark;
-
-  /* Legacy aliases — referenced by existing module CSS */
-  --page-bg: var(--bg-0);
-  --card-bg: var(--bg-1);
-  --card-hover: var(--bg-2);
-  --text-color: var(--fg-0);
-  --muted-text: var(--fg-1);
-  --border-color: var(--rule);
-  --icon-bg: var(--accent);
-  --icon-color: #ffffff;
+  --ink:   #1a1a1a;                   /* near-black — not #000 */
+  --paper: #f3f3ee;                   /* raw concrete — not #fff */
+  --mono:  ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --rule:  1px solid var(--ink);
+  --pad:   clamp(1rem, 3.5vw, 2.5rem); /* text never touches the edge */
+  --measure: 62ch;                     /* max prose line length */
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* ---- reset: only what's needed, nothing clever ---- */
+* { box-sizing: border-box; }
 
-html,
+html { font-size: 16px; }
+
 body {
-  padding: 0;
   margin: 0;
-  font-family: 'Inter', Roboto, 'Helvetica Neue', sans-serif;
-  background-color: var(--bg-0);
-  color: var(--fg-0);
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
-  transition: color var(--motion-fast) var(--ease-out);
+/* links: DELIBERATELY UNSTYLED. browser default blue/purple. */
+
+/* ---- type scale: 4 sizes only ---- */
+h1, h2, h3, p, li, td, th, dt, dd { margin: 0; }
+
+h1 {
+  font-size: clamp(2.5rem, 9vw, 5.5rem);
+  line-height: 1.0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
-
-a:hover,
-a:focus {
-  color: var(--accent);
-  text-decoration: underline;
+h2 {
+  font-size: 1rem;          /* same size as body — hierarchy via */
+  font-weight: 700;          /* weight, caps, and position, not size */
+  text-transform: uppercase;
 }
+h3 { font-size: 1rem; font-weight: 700; }
+small, .dim { font-size: 0.8125rem; }
 
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+p { max-width: var(--measure); }
+p + p { margin-top: 0.75rem; }
+
+/* ---- structural grid: every section is a drawn box ---- */
+.site-header,
+main > section,
+.site-footer {
+  border-bottom: var(--rule);
+  padding: var(--pad);
 }
+.site-header { border-top: none; }
 
-/* Code */
-
-pre {
-  background-color: var(--bg-1);
-  padding: 1rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  color: var(--fg-0);
-}
-
-code {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
-}
-
-/* Greeting bubble float — defined globally so CSS Modules scoping can't break the name */
-@keyframes greetingFloat {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(6px); }
-}
-
-/* Timeline component overrides */
-
-.vertical-timeline-element-content {
-  background-color: var(--bg-1);
-  color: var(--fg-0);
-  border: 1px solid var(--rule);
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.vertical-timeline-element-icon {
-  background-color: var(--accent);
-  color: #ffffff;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-/* Footer */
-
-footer {
+/* section label row: number left, name right-ish (still not centered) */
+.sec-label {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 2rem 1rem;
-  background-color: var(--bg-1);
-  color: var(--fg-1);
-  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.sec-label small { font-weight: 400; text-transform: none; }
+
+/* ---- header / nav ---- */
+nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+nav li + li { margin-top: 0; } /* horizontal nav — the vertical list rhythm doesn't apply */
+
+/* ---- hero: flush left, oversized, off-balance on purpose ---- */
+#hero { padding-top: 3rem; padding-bottom: 3rem; }
+#hero .role { margin-top: 0.75rem; font-weight: 400; }
+#hero .fact-list {
+  margin: 2rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 2*var(--measure);
+}
+#hero .fact-list li { padding: 0.15rem 0; }
+#hero .fact-list li::before { content: "-- "; }
+
+/* ---- tables: the load-bearing element of the whole system ---- */
+table {
+  border-collapse: collapse;
   width: 100%;
-  font-size: 0.875rem;
-  text-align: center;
+  max-width: 100ch;   /* tables breathe too — no 200ch rows on ultrawide */
 }
-
-footer a {
-  color: inherit;
-  text-decoration: none;
+th, td {
+  border: var(--rule);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
 }
-
-footer a:hover,
-footer a:focus {
-  text-decoration: underline;
-  color: var(--fg-0);
+th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
 }
+.table-scroll { overflow-x: auto; }
 
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* ---- two-column zones (collapse to one on narrow) ---- */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.cols > div { padding-right: var(--pad); }
+.cols > div + div {
+  border-left: var(--rule);
+  padding-left: var(--pad);
+  padding-right: 0;
+}
+@media (max-width: 40rem) {
+  .cols { grid-template-columns: 1fr; }
+  .cols > div + div {
+    border-left: none;
+    border-top: var(--rule);
+    padding-left: 0;
+    margin-top: var(--pad);
+    padding-top: var(--pad);
   }
+}
+
+/* ---- lists ---- */
+ul, ol { margin: 0; padding-left: 1.5rem; }
+li + li { margin-top: 0.25rem; }
+dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.75rem 0; }
+
+/* ---- writing index: date column + title, plain ---- */
+.post-list { list-style: none; padding: 0; }
+.post-list li { display: flex; gap: 1rem; margin-top: 0.35rem; }
+.post-list time { flex: 0 0 auto; }
+
+/* ---- blockquote: a moved margin, not a styled card ---- */
+blockquote {
+  margin: 1rem 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--ink);
+  max-width: var(--measure);
+}
+
+/* ---- code ---- */
+pre {
+  border: var(--rule);
+  padding: 0.75rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+code { font-family: var(--mono); }
+
+/* ---- forms: default chrome, squared off, 1px ink ---- */
+button, input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--rule);
+  border-radius: 0;
+  padding: 0.35rem 0.6rem;
+}
+button { cursor: pointer; }
+button:active { background: var(--ink); color: var(--paper); }
+label { display: block; font-weight: 700; margin-top: 0.75rem; }
+
+/* ---- details: free disclosure, no JS ---- */
+details { border: var(--rule); padding: 0.5rem 0.75rem; max-width: var(--measure); }
+details + details { border-top: none; }
+summary { font-weight: 700; cursor: pointer; }
+
+/* ---- hr: an actual rule ---- */
+hr { border: none; border-top: var(--rule); margin: 1rem 0; }
+
+/* ---- images/video: only when the image IS the content ---- */
+img, video { max-width: 100%; height: auto; }
+
+/* ---- skip link: visible when focused, because a11y is not fluff ---- */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.25rem;
 }

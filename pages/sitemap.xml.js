@@ -27,7 +27,7 @@ const STATIC_ROUTES = [
   '/projects',
   '/tanzania',
   '/icebergs',
-  '/bench',
+  '/star',
   '/faq',
   '/tty',
   '/privacy',

@@ -14,7 +14,11 @@ const nextConfig = {
     ],
     unoptimized: true, // For compatibility with Vercel's default behavior
   },
-  // Allow MapLibre and GIBS tile sources in headers
+  // /bench was replaced by /star (Sept 2026); keep old links alive.
+  async redirects() {
+    return [{ source: '/bench', destination: '/star', permanent: true }]
+  },
+  // Security headers
   async headers() {
     return [
       {

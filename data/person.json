@@ -4,13 +4,24 @@
     "https://github.com/roshantaneja",
     "https://www.linkedin.com/in/roshan-taneja/"
   ],
-  "description": "Third-year EECS student at UC Berkeley working on geospatial machine learning — Sentinel-2 dwelling detection for rainwater harvesting placement in Northern Tanzania, and ICESat-2 Kalman-filter iceberg drift forecasting in the Labrador Sea.",
+  "description": "EECS student at UC Berkeley (Controls/Robotics track) working on geospatial machine learning and data infrastructure — Sentinel-2 dwelling detection for rainwater harvesting placement in Northern Tanzania, ICESat-2 Kalman-filter iceberg drift forecasting in the Labrador Sea, voter-registration pipelines and the DrawMyCA redistricting tool at the Statewide Database, and rocket avionics with Cal STAR.",
   "image": "/roshan.jpeg",
   "affiliation": {
     "@type": "CollegeOrUniversity",
     "name": "University of California, Berkeley",
     "sameAs": "https://www.berkeley.edu"
   },
+  "memberOf": [
+    {
+      "@type": "Organization",
+      "name": "Cal Space Technologies and Rocketry (STAR)",
+      "sameAs": "https://github.com/calstar"
+    },
+    {
+      "@type": "Organization",
+      "name": "Statewide Database, UC Berkeley"
+    }
+  ],
   "homeLocation": {
     "@type": "Place",
     "name": "Berkeley, California, United States"
@@ -25,14 +36,24 @@
     "Rainwater harvesting",
     "Water accessibility",
     "Data engineering",
+    "Dagster",
+    "DuckDB",
+    "Redistricting and census geography",
+    "WebGL mapping (deck.gl, MapLibre)",
+    "OCR and NLP semantic search",
     "Embedded systems",
+    "PCB design (Altium, KiCad)",
+    "Rocket avionics",
     "Poetry"
   ],
   "knowsLanguage": ["en"],
   "award": [
     "NeurIPS 2024 Machine Learning for Social Impact — High School Track, 1 of 4 winners",
-    "US Patent Pending 63/703,232 — Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement",
+    "Provisional Patent (Approved) US 63/703,232 — Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement",
+    "Poster presentation, AICC @ eurIPS 2025, Copenhagen, Denmark",
     "Sole high-school keynote presenter, ML4EO 2024, University of Exeter, UK",
+    "2024 United Nations SDG #6 Award (Maji Wells water programs)",
+    "Children's Peace Prize nomination, 2024",
     "Presidential Volunteer Service Award — Gold Medal",
     "Melvin Jones Humanitarian Service Award"
   ]

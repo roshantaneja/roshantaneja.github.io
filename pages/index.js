@@ -1,28 +1,26 @@
-import { useState } from 'react';
 import Head from 'next/head';
-import styles from '../styles/Home.module.css';
-import Footer from '../components/Footer';
-import MissionControl from '../components/hero/MissionControl';
-import PersonSchema from '../components/PersonSchema';
-import { getGithubActivity } from '../lib/github';
+import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
-import matter from 'gray-matter';
+import Layout from '../components/Layout';
+import PersonSchema from '../components/PersonSchema';
+import { getAllPosts } from '../lib/posts-index';
 import siteData from '../data/site.json';
+import footprints from '../data/research-footprints.json';
+import impact from '../data/impact.json';
 
-export default function Home({ activity, latestPost, sprint, featuredProjects, publications }) {
-  const [bubbleActive, setBubbleActive] = useState(false);
+function isoDate(raw) {
+  if (!raw) return '';
+  const d = new Date(raw);
+  return isNaN(d.getTime()) ? raw : d.toISOString().slice(0, 10);
+}
 
+export default function Home({ sprint, posts, featuredProjects, publications }) {
   return (
-    <div className={styles.container}>
+    <>
       <Head>
         <title>{siteData.meta.title}</title>
-        <meta
-          name="description"
-          content={siteData.meta.description}
-        />
-        <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content={siteData.meta.themeColor} />
+        <meta name="description" content={siteData.meta.description} />
         <link rel="icon" href={siteData.meta.favicon} />
         <link rel="canonical" href={siteData.urls.site} />
         <link
@@ -34,160 +32,148 @@ export default function Home({ activity, latestPost, sprint, featuredProjects, p
         <PersonSchema />
       </Head>
 
-      <main className={styles.main}>
+      <Layout>
+        {/* ---- hero: flush left, never centered ---- */}
+        <section id="hero">
+          <h1>Roshan<br />Taneja</h1>
+          <p className="role">researcher / builder — berkeley, ca</p>
+          <ul className="fact-list">
+            <li>deployed {impact.units} rainwater harvesting units with the Maasai of Northern Tanzania — {impact.people.toLocaleString('en-US')} people served</li>
+            <li>forecasting iceberg drift in the Labrador Sea with Kalman filters</li>
+            <li>redistricting at the UC Berkeley Statewide Database</li>
+            <li><a href={siteData.urls.resume}>resume.pdf</a> — one page</li>
+          </ul>
+        </section>
 
-        {/* ── Greeting ─────────────────────────────────────────────── */}
-        <div className={styles.greeting}>
-          <p className={styles.greetingText}>
-            Hi! I&apos;m{' '}
-            <span
-              className={styles.nameWrap}
-              onMouseEnter={() => setBubbleActive(true)}
-              onMouseLeave={() => setBubbleActive(false)}
-            >
-              <span className={styles.greetingBubbleWrap} aria-hidden="true">
-                <span
-                  className={`${styles.greetingBubble}${bubbleActive ? ' ' + styles.greetingBubbleActive : ''}`}
-                  style={{ animation: 'greetingFloat 2.6s ease-in-out infinite' }}
-                >
-                  click my name for my resume!
-                </span>
-              </span>
-              <a
-                href={siteData.urls.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.greetingName}
-              >
-                {siteData.owner.name}
-              </a>
-            </span>
-          </p>
-        </div>
+        {/* ---- now ---- */}
+        <section id="now">
+          <div className="sec-label"><span>01 / Now</span></div>
+          <dl>
+            <dt>Current sprint</dt>
+            <dd>{sprint || '—'}</dd>
+            <dt>Location</dt>
+            <dd>Berkeley, CA (UTC−7)</dd>
+          </dl>
+        </section>
 
-        {/* ── Mission Control hero ─────────────────────────────────── */}
-        <MissionControl
-          activity={activity}
-          latestPost={latestPost}
-          sprint={sprint}
-        />
+        {/* ---- research ---- */}
+        <section id="research">
+          <div className="sec-label"><span>02 / Research</span></div>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Site</th><th>Coordinates</th><th>What</th></tr>
+              </thead>
+              <tbody>
+                {footprints.map((f) => (
+                  <tr key={f.slug}>
+                    <td><Link href={f.href}>{f.label}</Link></td>
+                    <td>{f.lat.toFixed(2)}, {f.lng.toFixed(2)}</td>
+                    <td>{f.bridgeTitle ? `${f.bridgeTitle} — ${f.bridgeSub}` : 'Statewide Database — California redistricting data infrastructure'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-        {/* ── Featured Projects ────────────────────────────────────── */}
-        <h2 className={styles.title}>Featured Projects</h2>
-        <div className={styles.grid}>
-          {featuredProjects.map((p) => (
-            <a
-              key={p.href}
-              href={p.href}
-              className={styles.card}
-              {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              <h2>{p.title} &rarr;</h2>
-              <p>{p.blurb}</p>
-            </a>
+        {/* ---- projects ---- */}
+        <section id="projects">
+          <div className="sec-label"><span>03 / Projects</span> <small>featured — <Link href="/projects">all projects</Link></small></div>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>One line</th></tr>
+              </thead>
+              <tbody>
+                {featuredProjects.map((p) => (
+                  <tr key={p.href}>
+                    <td>
+                      {p.external
+                        ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a>
+                        : <Link href={p.href}>{p.title}</Link>}
+                    </td>
+                    <td>{p.blurb}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* ---- publications ---- */}
+        <section id="publications">
+          <div className="sec-label"><span>04 / Publications</span></div>
+          {publications.map((pub, i) => (
+            <div key={pub.title}>
+              {i > 0 && <hr />}
+              <h3>
+                {pub.href
+                  ? <a href={pub.href} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+                  : pub.title}
+                {' '}<small className="dim">— {pub.award}</small>
+              </h3>
+              <ul>
+                {pub.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            </div>
           ))}
-        </div>
+        </section>
 
-        {/* ── Publications ─────────────────────────────────────────── */}
-        <h2 className={styles.title}>Publications</h2>
-        <div className={styles.grid}>
-          {publications.map((pub) => (
-            <a key={pub.href || pub.award} href={pub.href} className={styles.card}>
-              <h2>{pub.title} &rarr;</h2>
-              <ul>{pub.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
-            </a>
-          ))}
-        </div>
+        {/* ---- writing ---- */}
+        <section id="writing">
+          <div className="sec-label"><span>05 / Writing</span> <small>newest first</small></div>
+          <ul className="post-list">
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <time dateTime={isoDate(p.date)}>{isoDate(p.date)}</time>
+                <Link href={`/blog/${p.slug}`}>{p.title || p.slug}</Link>
+              </li>
+            ))}
+          </ul>
+          <p style={{ marginTop: '0.75rem' }}><Link href="/blog">all posts →</Link></p>
+        </section>
 
-      </main>
-
-      <Footer />
-    </div>
+        {/* ---- contact ---- */}
+        <section id="contact">
+          <div className="sec-label"><span>06 / Contact</span></div>
+          <ul>
+            <li>github — <a href={`https://github.com/${siteData.owner.github}`}>github.com/{siteData.owner.github}</a></li>
+            <li>linkedin — <a href={`https://www.linkedin.com/in/${siteData.owner.linkedin}/`}>linkedin.com/in/{siteData.owner.linkedin}</a></li>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <li>feed — <a href="/feed.xml">feed.xml</a> (atom)</li>
+          </ul>
+        </section>
+      </Layout>
+    </>
   );
 }
 
 export async function getStaticProps() {
-  // ── GitHub activity ────────────────────────────────────────────
-  let activity = null;
-  try {
-    activity = await getGithubActivity();
-  } catch {
-    activity = null;
-  }
-
-  // ── Sprint label ───────────────────────────────────────────────
   let sprint = '';
   try {
-    const sprintPath = path.join(process.cwd(), 'data', 'sprint.md');
-    sprint = fs.readFileSync(sprintPath, 'utf8').trim();
+    sprint = fs.readFileSync(path.join(process.cwd(), 'data', 'sprint.md'), 'utf8').trim();
   } catch {
     sprint = '';
   }
 
-  // ── Latest blog post ───────────────────────────────────────────
-  let latestPost = null;
-  try {
-    const blogDir = path.join(process.cwd(), 'public', 'blog');
-    const files = fs.readdirSync(blogDir).filter((f) => f.endsWith('.md'));
+  const posts = getAllPosts()
+    .slice(0, 5)
+    .map(({ slug, title, date }) => ({ slug, title, date }));
 
-    // Sort by numeric prefix (e.g. "23_foo.md" → 23)
-    files.sort((a, b) => {
-      const numA = parseInt(a.split('_')[0], 10) || 0;
-      const numB = parseInt(b.split('_')[0], 10) || 0;
-      return numB - numA; // descending
-    });
+  const featuredProjects = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'data', 'featured-projects.json'), 'utf8')
+  );
 
-    const newestFile = files[0];
-    if (newestFile) {
-      const filePath = path.join(blogDir, newestFile);
-      const raw = fs.readFileSync(filePath, 'utf8');
-      const { data: frontmatter, content } = matter(raw);
-
-      // slug = filename without .md
-      const slug = newestFile.replace(/\.md$/, '');
-
-      // First 12 words of body content (strip markdown syntax)
-      const bodyText = content
-        .replace(/#+\s/g, '')        // headings
-        .replace(/\*\*/g, '')        // bold
-        .replace(/\*/g, '')          // italic
-        .replace(/`[^`]*`/g, '')     // inline code
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links
-        .replace(/\n+/g, ' ')        // newlines
-        .trim();
-      const words = bodyText.split(/\s+/).filter(Boolean);
-      const excerpt = words.slice(0, 12).join(' ');
-
-      latestPost = {
-        slug,
-        title: frontmatter.title || slug,
-        date: frontmatter.date || null,
-        excerpt,
-      };
-    }
-  } catch {
-    latestPost = null;
-  }
-
-  // ── Featured Projects ──────────────────────────────────────────
-  const featuredProjectsPath = path.join(process.cwd(), 'data', 'featured-projects.json');
-  const featuredProjects = JSON.parse(fs.readFileSync(featuredProjectsPath, 'utf8'));
-
-  // ── Publications ───────────────────────────────────────────────
-  const publicationsPath = path.join(process.cwd(), 'data', 'publications.json');
-  const allPublications = JSON.parse(fs.readFileSync(publicationsPath, 'utf8'));
+  const allPublications = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'data', 'publications.json'), 'utf8')
+  );
   const publications = allPublications.filter(
     (pub) => pub.title !== null && pub.bullets && pub.bullets.length > 0
   );
 
   return {
-    props: {
-      activity,
-      latestPost,
-      sprint,
-      featuredProjects,
-      publications,
-    },
+    props: { sprint, posts, featuredProjects, publications },
     revalidate: 300,
   };
 }

@@ -18,7 +18,7 @@ For the view counter, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN
 
 ## Architecture
 
-Mostly statically generated. Almost all content is data-driven: edit JSON in `data/` and Markdown in `public/blog/` rather than JSX. See `data/ADDING_CONTENT.md` for the quick reference on adding content, and `CLAUDE.md` for the full architecture map (content table, blog system, hero deck, MapLibre research pages, global features).
+Mostly statically generated. Almost all content is data-driven: edit JSON in `data/` and Markdown in `public/blog/` rather than JSX. Styling is a single brutalist stylesheet, `styles/globals.css` (design source of truth: `styles/brutalist.html`) — no CSS Modules. See `data/ADDING_CONTENT.md` for the quick reference on adding content, and `CLAUDE.md` for the full architecture map (content table, blog system, research pages, global features).
 
 ## Machine-readable endpoints
 

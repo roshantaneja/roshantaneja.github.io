@@ -1,31 +1,39 @@
 [
   {
+    "award": "eurIPS 2025",
+    "href": null,
+    "title": "Poster Presentation — AI for Climate & Conservation (AICC) @ eurIPS 2025",
+    "bullets": [
+      "Poster presentation at the AICC workshop, eurIPS 2025 — Copenhagen, Denmark",
+      "Satellite ML for rainwater harvesting unit placement in Maasai regions of Northern Tanzania"
+    ]
+  },
+  {
     "award": "NeurIPS 2024",
-    "category": "ML for Social Impact",
     "href": "https://nhsjs.com/wp-content/uploads/2024/12/Image-Classification-on-Satellite-Imagery-for-Sustainable-Water-Harvesting-Placement-in-Indigenous-Communities-of-Northern-Tanzania.pdf",
     "title": "Remote Sensing and Machine Learning for Water Accessibility in Maasai Regions",
     "bullets": [
-      "1 of 4 Winners — NeurIPS 2024 Machine Learning for Social Impact High School Track",
+      "1 of 4 Winners — NeurIPS 2024 Machine Learning for Social Impact High School Track; selected from global submissions, 14,000 attendees",
       "Presented at NeurIPS Convention 2024 in Vancouver",
-      "US Patent Pending 63/703,232 \"Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement\"",
+      "Provisional Patent (Approved) — US Patent Application 63/703,232 \"Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement\"",
       "Sole High-school Keynote Presenter at ML4EO 2024, Univ. of Exeter, UK",
       "Published in National High School Journal of Science [Dec 2024]"
     ]
   },
   {
-    "award": "US Patent Pending",
+    "award": "Provisional Patent (Approved)",
     "category": "63/703,232",
     "href": null,
     "title": "Object Detection in Satellite Imagery for Optimising Rainwater Unit Placement",
     "bullets": []
   },
   {
-    "award": "NHSJS Dec 2024",
-    "category": "Satellite ML Paper",
+    "award": "NHSJS Oct 2024",
     "href": "https://nhsjs.com/wp-content/uploads/2024/10/Evaluating-the-Impact-of-Water-Harvesting.pdf",
-    "title": "Impact of Rainwater Harvesting Units On Maasai Regions in Northern Tanzania",
+    "title": "Impact of Rainwater Harvesting Units on 4,500+ Maasai in Northern Tanzania",
     "bullets": [
       "Published in National High School Journal of Science [Oct 2024]",
+      "2024 United Nations SDG #6 Award and Children's Peace Prize nomination (Maji Wells water programs)",
       "Presidential Volunteer Service Award — Gold Medal [300+ Hours]",
       "Presented at MDCON23 [Multi-District East-Africa Convention] Audience of 600+ delegates",
       "Melvin Jones Humanitarian Service Award"

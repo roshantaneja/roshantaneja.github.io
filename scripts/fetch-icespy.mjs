@@ -21,7 +21,7 @@ if (!allPresent) {
   const missing = mockFiles.filter((f) => !existsSync(`public/data/icebergs/${f}`))
   console.error(
     `[fetch-icespy] Missing icespy artifacts: ${missing.join(', ')}\n` +
-    `Run scripts/build-mock-icespy.mjs or set ICESPY_RELEASE_URL.`
+    `Restore the mock files from git or set ICESPY_RELEASE_URL.`
   )
   process.exit(1)
 }
