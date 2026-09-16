@@ -86,7 +86,7 @@ Tag and series pages (`/tags/[tag]`, `/series/[series]`) are generated dynamical
 
 `lib/related.js` scores related posts: +2 same category, +1 per shared tag, tiebroken by recency.
 
-`.mp4` image srcs render as `<video>` elements (the `img` override in the `ReactMarkdown` component in `pages/blog/[slug].js`). YouTube links are plain links — no iframe embeds. No syntax highlighting (`rehype-highlight` and `highlight.js` were uninstalled). `recite` frontmatter is still enriched by `lib/posts-index` but no component consumes it (ReciteCursor was deleted).
+`.mp4` image srcs render as `<video>` elements (the `img` override in the `ReactMarkdown` component in `pages/blog/[slug].js`). YouTube links are plain links — no iframe embeds. Code blocks get syntax highlighting: `rehype-highlight@^7` (which pulls in lowlight 3 / highlight.js grammars) is passed as `rehypePlugins={[rehypeHighlight]}` to the `ReactMarkdown` in `pages/blog/[slug].js`, so fenced blocks get `.hljs-*` token classes at build time; unknown fence languages (e.g. ```env) are skipped silently. No highlight.js CSS theme is imported — the theme is the hand-written `.hljs-*` block in `styles/globals.css` (see Styling). `recite` frontmatter is still enriched by `lib/posts-index` but no component consumes it (ReciteCursor was deleted).
 
 The blog index (`pages/blog.js`) is a plain post-list — no filters, category chips, or cover glyphs. `components/blog/` contains only `ViewCount.jsx`; CoverGlyph, ReciteCursor, ScrollProgress, and `lib/cover.js` were deleted.
 
@@ -133,7 +133,7 @@ Unit counts are aligned at 500 across `data/impact.json`, `data/featured-project
 
 ### Styling
 
-One stylesheet: **`styles/globals.css`**, imported in `_app.js`. Its rules are taken verbatim from **`styles/brutalist.html`** — the design source of truth, kept in the repo; if an element is not in that file, it is not on the site. Two colors (`--ink` #1a1a1a on `--paper` #f3f3ee), system monospace stack only, links deliberately unstyled (browser defaults are the accent). **No CSS Modules anywhere**, and no gradients, shadows, border-radius, transitions, animations, webfonts, or icons. Every page section is a drawn box — `.site-header`, `main > section`, and `.site-footer` get `border-bottom` + padding. Primitives: tables (with `.table-scroll`), `dl`, `details`, `.post-list`, `blockquote`, `pre`, forms, `hr`, `.sec-label`, `.cols`, and the skip link.
+One stylesheet: **`styles/globals.css`**, imported in `_app.js`. Its rules are taken verbatim from **`styles/brutalist.html`** — the design source of truth, kept in the repo; if an element is not in that file, it is not on the site. Three colors (`--ink` #1a1a1a on `--paper` #f3f3ee, plus `--faded` #66665e — faded ink, WCAG AA on paper, used only by the `.hljs-*` code-highlighting rules), system monospace stack only, links deliberately unstyled (browser defaults are the accent). Syntax highlighting is typographic, not chromatic: a small `.hljs-*` block makes keywords/titles/sections bold and comments/strings/meta faded (comments also italic) — no hues beyond the one faded-ink gray. **No CSS Modules anywhere**, and no gradients, shadows, border-radius, transitions, animations, webfonts, or icons. Every page section is a drawn box — `.site-header`, `main > section`, and `.site-footer` get `border-bottom` + padding. Primitives: tables (with `.table-scroll`), `dl`, `details`, `.post-list`, `blockquote`, `pre`, forms, `hr`, `.sec-label`, `.cols`, and the skip link.
 
 ### Prose pages
 

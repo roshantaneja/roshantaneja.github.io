@@ -23,6 +23,7 @@
   --ink:   #1a1a1a;                   /* near-black — not #000 */
   --paper: #f3f3ee;                   /* raw concrete — not #fff */
   --mono:  ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --faded: #66665e;                   /* faded ink — code comments/strings only */
   --rule:  1px solid var(--ink);
   --pad:   clamp(1rem, 3.5vw, 2.5rem); /* text never touches the edge */
   --measure: 62ch;                     /* max prose line length */
@@ -177,6 +178,15 @@ pre {
   margin: 0.75rem 0;
 }
 code { font-family: var(--mono); }
+
+/* ---- syntax highlighting: typographic, not chromatic ----
+   hljs token classes from rehype-highlight. Structure gets
+   weight, prose-in-code gets faded ink. No other colors. */
+.hljs-comment, .hljs-quote { color: var(--faded); font-style: italic; }
+.hljs-string, .hljs-regexp, .hljs-meta, .hljs-deletion { color: var(--faded); }
+.hljs-keyword, .hljs-selector-tag, .hljs-section, .hljs-name,
+.hljs-title, .hljs-doctag, .hljs-strong { font-weight: 700; }
+.hljs-emphasis { font-style: italic; }
 
 /* ---- forms: default chrome, squared off, 1px ink ---- */
 button, input, select, textarea {

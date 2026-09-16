@@ -20,6 +20,8 @@ tags:
 
 Optional frontmatter: `series: "series-slug"`, `seriesLabel: "Human Label"`, `recite: true` (still parsed by `lib/posts-index.js` but currently unused — the recite cursor was removed in the brutalist redesign). Tag and series pages are auto-generated at build time — no code changes needed.
 
+Fenced code blocks with a language tag (```` ```python ````, ```` ```js ````, etc.) get syntax highlighting at build time via `rehype-highlight`. The theme is typographic, not chromatic — bold keywords, faded italic comments — defined in `styles/globals.css`. The highlight.js "common" grammar set is supported (js/jsx, python, bash, sql, yaml, css, and friends); unknown languages are skipped silently, so an untagged or exotic fence just renders plain.
+
 ## New publication
 
 Add an entry to `data/publications.json`:
