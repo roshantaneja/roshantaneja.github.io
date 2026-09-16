@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import Head from 'next/head'
 import ReactMarkdown from 'react-markdown'
+import rehypeHighlight from 'rehype-highlight'
 import Link from 'next/link'
 import Layout from '../../components/Layout'
 import ViewCount from '../../components/blog/ViewCount'
@@ -113,6 +114,7 @@ export default function BlogPost({
           <hr />
 
           <ReactMarkdown
+            rehypePlugins={[rehypeHighlight]}
             components={{
               img({ src, alt }) {
                 if (src && src.endsWith('.mp4')) {
