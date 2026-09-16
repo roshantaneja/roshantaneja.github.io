@@ -62,13 +62,12 @@ export default function Home({ sprint, posts, featuredProjects, publications }) 
           <div className="table-scroll">
             <table>
               <thead>
-                <tr><th>Site</th><th>Coordinates</th><th>What</th></tr>
+                <tr><th>Site</th><th>What</th></tr>
               </thead>
               <tbody>
                 {footprints.map((f) => (
                   <tr key={f.slug}>
                     <td><Link href={f.href}>{f.label}</Link></td>
-                    <td>{f.lat.toFixed(2)}, {f.lng.toFixed(2)}</td>
                     <td>{f.bridgeTitle ? `${f.bridgeTitle} — ${f.bridgeSub}` : 'Statewide Database — California redistricting data infrastructure'}</td>
                   </tr>
                 ))}
@@ -87,13 +86,15 @@ export default function Home({ sprint, posts, featuredProjects, publications }) 
               </thead>
               <tbody>
                 {featuredProjects.map((p) => (
-                  <tr key={p.href}>
+                  <tr key={p.slug}>
                     <td>
-                      {p.external
-                        ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.title}</a>
-                        : <Link href={p.href}>{p.title}</Link>}
+                      {p.href
+                        ? <Link href={p.href}>{p.name}</Link>
+                        : p.github
+                          ? <a href={`https://github.com/${p.github}`}>{p.name}</a>
+                          : p.name}
                     </td>
-                    <td>{p.blurb}</td>
+                    <td>{p.pitch}</td>
                   </tr>
                 ))}
               </tbody>
@@ -162,8 +163,8 @@ export async function getStaticProps() {
     .map(({ slug, title, date }) => ({ slug, title, date }));
 
   const featuredProjects = JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), 'data', 'featured-projects.json'), 'utf8')
-  );
+    fs.readFileSync(path.join(process.cwd(), 'data', 'projects.json'), 'utf8')
+  ).slice(0, 5);
 
   const allPublications = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), 'data', 'publications.json'), 'utf8')

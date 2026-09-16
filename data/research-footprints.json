@@ -2,8 +2,6 @@
   {
     "slug": "tanzania",
     "label": "Arusha, TZ",
-    "lat": -2,
-    "lng": 35.5,
     "href": "/tanzania",
     "bridgeTitle": "Rainwater for the Maasai",
     "bridgeSub": "Sentinel-2 · Northern Tanzania"
@@ -11,8 +9,6 @@
   {
     "slug": "icebergs",
     "label": "Labrador Sea",
-    "lat": 55,
-    "lng": -52,
     "href": "/icebergs",
     "bridgeTitle": "Calving in the Labrador Sea",
     "bridgeSub": "ICESat-2 · 55–65°N"
@@ -20,8 +16,6 @@
   {
     "slug": "statewide-database",
     "label": "Berkeley, CA",
-    "lat": 37.8724,
-    "lng": -122.2595,
     "href": "/blog/24_drawing_communities_on_a_map"
   }
 ]

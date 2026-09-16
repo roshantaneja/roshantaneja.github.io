@@ -58,10 +58,9 @@ Almost all site content lives in `data/`. For a quick-reference on adding conten
 | File | Drives |
 |---|---|
 | `data/site.json` | Owner name, resume URL, GitHub/LinkedIn, meta strings, nav routes + footer links (`components/Layout.js`), console easter egg |
-| `data/research-footprints.json` | Homepage Research table rows (`bridgeTitle`/`bridgeSub` supply the "What" column; the one entry without them gets hardcoded Statewide Database copy). Fields: `slug`, `label`, `lat`, `lng`, `href`, optional `bridgeTitle`/`bridgeSub` |
+| `data/research-footprints.json` | Homepage Research table rows (`bridgeTitle`/`bridgeSub` supply the "What" column; the one entry without them gets hardcoded Statewide Database copy). Fields: `slug`, `label`, `href`, optional `bridgeTitle`/`bridgeSub` |
 | `data/person.json` | schema.org `Person` JSON-LD emitted by `components/PersonSchema.jsx` on `/` and `/about` |
-| `data/featured-projects.json` | Homepage Featured Projects table |
-| `data/projects.json` | `/projects` page table (`pages/projects.js`) |
+| `data/projects.json` | `/projects` page table (`pages/projects.js`) **and** the homepage Featured Projects table (first 5 entries, via `slice(0, 5)` in `pages/index.js`). Optional `href` field: internal link for the project name — homepage prefers `href` over `github`; `/projects` prefers `github` |
 | `data/publications.json` | Homepage Publications section — entries with `null` title or empty `bullets` are filtered out in `pages/index.js` (the Provisional Patent entry has empty `bullets`, so it is never rendered) |
 | `data/impact.json` | Homepage hero fact-list numbers + `/tanzania` impact table (counter values, labels, number formats) |
 | `data/tanzania/timelineEvents.js` | The 18 entries on `/tanzania` — `date`/`title`/`description` only |
@@ -92,7 +91,7 @@ The blog index (`pages/blog.js`) is a plain post-list — no filters, category c
 
 ### Homepage
 
-`pages/index.js` is a single brutalist page of drawn-box sections: hero (`h1` + fact-list, numbers from `data/impact.json`), Now (sprint from `data/sprint.md`; ISR `revalidate: 300`), Research table (`data/research-footprints.json`), Featured Projects table (`data/featured-projects.json`), Publications (`data/publications.json`), Writing post-list (5 newest via `lib/posts-index`), and Contact. The old hero tile deck is gone — `components/hero/` (MissionControl, DualGlobe, GithubActivity, etc.) and `lib/github.js` were all deleted.
+`pages/index.js` is a single brutalist page of drawn-box sections: hero (`h1` + fact-list, numbers from `data/impact.json`), Now (sprint from `data/sprint.md`; ISR `revalidate: 300`), Research table (`data/research-footprints.json`), Featured Projects table (first 5 entries of `data/projects.json`), Publications (`data/publications.json`), Writing post-list (5 newest via `lib/posts-index`), and Contact. The old hero tile deck is gone — `components/hero/` (MissionControl, DualGlobe, GithubActivity, etc.) and `lib/github.js` were all deleted.
 
 ### Research Pages (Tanzania & Icebergs)
 
@@ -129,7 +128,7 @@ Four pieces, two hand-maintained and two generated:
 
 `/` and `/about` also carry `rel="canonical"`, and `/` advertises the Atom feed via `rel="alternate"`. No Open Graph or Twitter Card tags exist anywhere yet.
 
-Unit counts are aligned at 500 across `data/impact.json`, `data/featured-projects.json`, `data/projects.json`, `public/llms.txt`, and the `about.js` / `faq.js` prose (matching the September 2026 CV). If the deployed count changes, update all five together.
+Unit counts are aligned at 500 across `data/impact.json`, `data/projects.json`, `public/llms.txt`, and the `about.js` / `faq.js` prose (matching the September 2026 CV). If the deployed count changes, update all four together.
 
 ### Styling
 

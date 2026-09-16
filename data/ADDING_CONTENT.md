@@ -35,19 +35,9 @@ Add an entry to `data/publications.json`:
 
 Appears in the homepage Publications section automatically (entries with a null `title` or empty `bullets` are skipped).
 
-## New featured project
+## New project
 
-Add to `data/featured-projects.json`:
-
-```json
-{ "href": "https://...", "title": "Project Name", "blurb": "One-line description.", "external": true }
-```
-
-Appears as a row in the homepage Projects table.
-
-## New /projects entry
-
-Add to `data/projects.json` (drives the `/projects` table):
+Add to `data/projects.json` (drives the `/projects` table; the **first 5 entries** also appear as the homepage Featured Projects table — reorder to change what's featured):
 
 ```json
 {
@@ -56,11 +46,12 @@ Add to `data/projects.json` (drives the `/projects` table):
   "pitch": "One-line description of what it does.",
   "role": "built solo",
   "stack": ["nextjs", "python"],
-  "github": "user/repo"
+  "github": "user/repo",
+  "href": "/my-page"
 }
 ```
 
-`github` may be `null` — the name then renders as plain text instead of a link.
+`github` may be `null` — the name then renders as plain text instead of a link. `href` is optional: an internal page or blog post the project links to. On the homepage, `href` wins over `github` for the name link; on `/projects`, `github` wins and `href` is the fallback.
 
 ## New research site
 
@@ -70,15 +61,13 @@ Add to `data/research-footprints.json`:
 {
   "slug": "my-site",
   "label": "Display Label",
-  "lat": 0.0,
-  "lng": 0.0,
   "href": "/my-site",
   "bridgeTitle": "Short Project Title",
   "bridgeSub": "Instrument · Region"
 }
 ```
 
-A row appears in the homepage Research table automatically: `label` links to `href`, `lat`/`lng` fill the Coordinates column, and `bridgeTitle` + `bridgeSub` fill the "What" column. Declare both `bridge*` fields for a new site — entries without `bridgeTitle` fall back to a hardcoded Statewide Database description in `pages/index.js`. Then create `pages/my-site.js` for the actual page.
+A row appears in the homepage Research table automatically: `label` links to `href`, and `bridgeTitle` + `bridgeSub` fill the "What" column. Declare both `bridge*` fields for a new site — entries without `bridgeTitle` fall back to a hardcoded Statewide Database description in `pages/index.js`. Then create `pages/my-site.js` for the actual page.
 
 ## Update the machine-readable summary (`public/llms.txt`)
 

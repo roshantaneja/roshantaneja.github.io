@@ -38,6 +38,8 @@ export default function Projects({ projects }) {
                     <td>
                       {project.github ? (
                         <a href={`https://github.com/${project.github}`}>{project.name}</a>
+                      ) : project.href ? (
+                        <a href={project.href}>{project.name}</a>
                       ) : (
                         project.name
                       )}
