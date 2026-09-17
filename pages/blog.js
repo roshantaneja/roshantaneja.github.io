@@ -26,7 +26,7 @@ export default function Blog({ posts }) {
         <title>Writing — Roshan Taneja</title>
         <meta
           name="description"
-          content="Thoughts on tech, poetry, and everything in between."
+          content="My thoughts"
         />
         <link rel="icon" href="/favicon.ico" />
       </Head>

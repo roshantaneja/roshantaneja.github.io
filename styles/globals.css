@@ -15,7 +15,7 @@
       IS the content.
    6. NATIVE ELEMENTS DO THE WORK.
    7. PERFORMANCE IS THE AESTHETIC.
-   8. LET IT BREATHE. 62ch prose, 100ch tables, padded edges.
+   8. LET IT BREATHE. 70ch prose, 100ch tables, padded edges.
    9. THE COPY IS THE DESIGN.
    ============================================================ */
 
@@ -26,7 +26,7 @@
   --faded: #66665e;                   /* faded ink — code comments/strings only */
   --rule:  1px solid var(--ink);
   --pad:   clamp(1rem, 3.5vw, 2.5rem); /* text never touches the edge */
-  --measure: 62ch;                     /* max prose line length */
+  --measure: 70ch;                     /* max prose line length */
 }
 
 /* ---- reset: only what's needed, nothing clever ---- */
