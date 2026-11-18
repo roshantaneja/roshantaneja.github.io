@@ -39,6 +39,7 @@ export default function Home({ sprint, posts, featuredProjects, publications }) 
           <p className="role">researcher / student — berkeley, ca</p>
           <ul className="fact-list">
             <li>deployed {impact.units} rainwater harvesting units with the Maasai of Northern Tanzania — {impact.people.toLocaleString('en-US')} people served</li>
+            <li>neurIPS Presenter - ml4eo keynote - Harvard CGA</li>
             <li>forecasting iceberg drift in the Labrador Sea with Kalman filters</li>
             <li>redistricting at the UC Berkeley Statewide Database</li>
             <li><a href={siteData.urls.resume}>resume.pdf</a> — one page</li>
